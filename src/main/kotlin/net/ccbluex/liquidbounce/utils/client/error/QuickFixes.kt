@@ -32,11 +32,11 @@ object QuickFixes {
     private val registry = CopyOnWriteArrayList<QuickFix>()
 
     val CLASS_NOT_FOUND = register(QuickFix(
-        description = "Some class not found",
+        description = "缺少某个类",
         testError = { it is ClassNotFoundException },
         whatYouNeed = Instructions(false) { _ ->
             arrayOf(
-                "Make sure you have all the libraries required by minecraft installed"
+                "请确保已安装 Minecraft 所需的所有库"
             )
         },
         whatToDo = Instructions(false) {
@@ -45,8 +45,8 @@ object QuickFixes {
                 null
             } else {
                 when {
-                    message.contains("viaversion") -> arrayOf("Try to install ViaFabric")
-                    message.contains("modmenu") -> arrayOf("Try to install ModMenu")
+                    message.contains("viaversion") -> arrayOf("请尝试安装 ViaFabric")
+                    message.contains("modmenu") -> arrayOf("请尝试安装 ModMenu")
                     else -> null
                 }
             }
@@ -54,24 +54,24 @@ object QuickFixes {
     ))
 
     val BROWSER_IS_NOT_RESPONDING = QuickFix(
-        description = "The browser is not responding",
+        description = "浏览器无响应",
         whatToDo = Instructions(true) {
             arrayOf(
-                "Disable System-wide proxy",
-                "Disable Web Security/AV software",
-                "Disable Smart App Control",
-                "Restart LiquidBounce and try again."
+                "禁用系统级代理",
+                "禁用 Web 安全/杀毒软件",
+                "禁用智能应用控制",
+                "重启 LiquidBounce 后重试。"
             )
         }
     )
 
     val BROWSER_FAILED_TO_LOAD_UI = QuickFix(
-        description = "The browser failed to load the UI.",
+        description = "浏览器加载界面失败。",
         whatToDo = Instructions(true) {
             arrayOf(
-                "Disable System-wide proxy",
-                "Disable Web Security/AV software",
-                "Restart LiquidBounce and try again."
+                "禁用系统级代理",
+                "禁用 Web 安全/杀毒软件",
+                "重启 LiquidBounce 后重试。"
             )
         }
     )

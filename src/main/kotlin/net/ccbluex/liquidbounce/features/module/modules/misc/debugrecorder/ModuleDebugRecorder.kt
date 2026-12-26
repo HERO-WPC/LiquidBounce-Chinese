@@ -90,12 +90,12 @@ object ModuleDebugRecorder : ClientModule("DebugRecorder", ModuleCategories.MISC
 
         override fun enable() {
             this.packets.clear()
-            chat(regular("Recording "), variable(name), regular("..."))
+            chat(regular("正在录制："), variable(name), regular("..."))
         }
 
         override fun disable() {
             if (this.packets.isEmpty()) {
-                chat(regular("No packets recorded."))
+                chat(regular("未记录到数据包。"))
                 return
             }
 
@@ -114,14 +114,14 @@ object ModuleDebugRecorder : ClientModule("DebugRecorder", ModuleCategories.MISC
                 writePackets(file)
                 file.absolutePath
             }.onFailure {
-                chat(markAsError("Failed to write log to file $it"))
+                chat(markAsError("写入日志文件失败：$it"))
             }.onSuccess { path ->
                 val text = path.asText()
                     .underline(true)
-                    .onHover(HoverEvent.ShowText(regular("Browse...")))
+                    .onHover(HoverEvent.ShowText(regular("浏览...")))
                     .onClick(ClickEvent.OpenFile(path))
 
-                chat(regular("Log was written to "), text, regular("."))
+                chat(regular("日志已写入："), text, regular("."))
             }
 
             this.packets.clear()

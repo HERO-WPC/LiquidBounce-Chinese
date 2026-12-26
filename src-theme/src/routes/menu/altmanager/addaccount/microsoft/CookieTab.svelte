@@ -25,7 +25,7 @@
             await request();
         } catch {
             loading = false;
-            error = "Could not load the file";
+            error = "无法加载文件";
         }
     }
 
@@ -46,8 +46,8 @@
 
 <Tab>
     <Dropzone
-        label="Drop cookie file (.txt or .zip)"
-        loadingLabel="Signing in..."
+        label="拖入 Cookie 文件（.txt 或 .zip）"
+        loadingLabel="正在登录..."
         {selectedName}
         {loading}
         {error}

@@ -9,12 +9,12 @@
 
     const tabs = [
         {
-            title: "Cracked",
+            title: "离线账号",
             icon: "icon-cracked.png",
             content: CrackedAccountDirectLoginTab
         },
         {
-            title: "Session",
+            title: "会话",
             icon: "icon-session.svg",
             content: SessionAccountDirectLoginTab
         }
@@ -28,6 +28,6 @@
     }
 </script>
 
-<Modal title="Direct Login" bind:visible={visible}>
+<Modal title="直接登录" bind:visible={visible}>
     <Tabs {tabs} {activeTab} onChangeTab={handleChangeTab}/>
 </Modal>

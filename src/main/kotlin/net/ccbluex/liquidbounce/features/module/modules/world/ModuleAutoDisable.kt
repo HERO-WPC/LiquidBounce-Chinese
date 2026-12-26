@@ -114,7 +114,7 @@ object ModuleAutoDisable : ClientModule("AutoDisable", ModuleCategories.WORLD) {
         }
 
         if (anyDisabled) {
-            notification("Notifier", "Disabled modules due to $reason", NotificationEvent.Severity.INFO)
+            notification("Notifier", "已禁用模块，原因：$reason", NotificationEvent.Severity.INFO)
         }
     }
 

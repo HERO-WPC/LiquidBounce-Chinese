@@ -32,7 +32,7 @@ object CommandClientBrowserSubcommand {
             literal("open") {
                 argument("name", ClientStringArgumentType.word()) { name ->
                     exec { ctx ->
-                        chat(regular("Opening browser..."))
+                        chat(regular("正在打开浏览器..."))
                         mc.schedule {
                             mc.gui.setScreen(InternetExplorerScreen(ctx.get(name)))
                         }

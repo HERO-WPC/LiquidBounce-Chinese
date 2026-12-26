@@ -50,16 +50,16 @@ public abstract class MixinClientHandshakePacketListenerImplMixin {
         }
 
         var notOfflineMode = PlainText.of(
-            "Not offline mode",
+            "非离线模式",
             Style.EMPTY.withColor(ChatFormatting.RED).withUnderlined(true)
         );
         var requiresValidText = PlainText.of(
-            "This server requires a valid session. Possible solutions:",
+            "此服务器需要有效会话。可能的解决方法：",
             ChatFormatting.RED
         );
-        var loginText = PlainText.of("Login into a Minecraft premium account and try again.");
-        var retryText = PlainText.of("If you've already signed into a premium account,\n" +
-                "reload the game or re-sign into the account.");
+        var loginText = PlainText.of("请登录 Minecraft 正版账户后重试。");
+        var retryText = PlainText.of("如果你已登录正版账户，\n" +
+                "请重启游戏或重新登录该账户。");
 
         return Component.empty()
                 .append(notOfflineMode)

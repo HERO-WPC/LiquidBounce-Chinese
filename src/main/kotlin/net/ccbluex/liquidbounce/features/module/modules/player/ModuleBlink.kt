@@ -134,15 +134,15 @@ object ModuleBlink : ClientModule("Blink", ModuleCategories.PLAYER) {
             // AutoDoge might save the situation...
             if (evadingPacket == null) {
                 notification(
-                    "Blink", "Unable to evade arrow. Blinking.",
+                    "Blink", "无法躲避箭矢，已启用闪烁。",
                     NotificationEvent.Severity.INFO
                 )
                 enabled = false
             } else if (evadingPacket.ticksToImpact != null) {
-                notification("Blink", "Trying to evade arrow...", NotificationEvent.Severity.INFO)
+                notification("Blink", "正在尝试躲避箭矢...", NotificationEvent.Severity.INFO)
                 BlinkManager.flush(evadingPacket.idx + 1)
             } else {
-                notification("Blink", "Arrow evaded.", NotificationEvent.Severity.INFO)
+                notification("Blink", "已躲避箭矢。", NotificationEvent.Severity.INFO)
                 BlinkManager.flush(evadingPacket.idx + 1)
             }
         }
@@ -163,7 +163,7 @@ object ModuleBlink : ClientModule("Blink", ModuleCategories.PLAYER) {
             }
 
             if (autoDisable) {
-                notification("Blink", "Auto reset", NotificationEvent.Severity.INFO)
+                notification("Blink", "已自动重置", NotificationEvent.Severity.INFO)
                 enabled = false
             }
         }

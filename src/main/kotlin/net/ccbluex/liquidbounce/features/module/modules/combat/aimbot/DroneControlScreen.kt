@@ -55,7 +55,7 @@ private const val DRAG_BUTTON = InputConstants.MOUSE_BUTTON_LEFT
 private const val ZOOM_STEP_BASE = 1.25
 
 @Suppress("detekt.TooManyFunctions")
-class DroneControlScreen : Screen("BowAimbot Control Panel".asPlainText()) {
+class DroneControlScreen : Screen("BowAimbot 控制面板".asPlainText()) {
 
     var cameraPos = player.eyePosition.add(0.0, 10.0, 0.0)
     var cameraRotation = Rotation(Mth.wrapDegrees(player.yRot), player.xRot.coerceIn(-90.0F, 90.0F))

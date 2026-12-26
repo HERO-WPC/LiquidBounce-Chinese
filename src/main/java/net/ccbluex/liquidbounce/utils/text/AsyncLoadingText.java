@@ -44,7 +44,7 @@ public record AsyncLoadingText(
 ) implements DelegatedComponent {
 
     public static final Supplier<? extends Component> DEFAULT_ON_LOADING =
-        Suppliers.ofInstance(PlainText.of("Loading...", ChatFormatting.GRAY));
+        Suppliers.ofInstance(PlainText.of("加载中...", ChatFormatting.GRAY));
     public static final Function<? super Throwable, ? extends Component> DEFAULT_ON_EXCEPTION =
         throwable -> {
             String message = throwable.getMessage();
@@ -53,7 +53,7 @@ public record AsyncLoadingText(
                 .withHoverEvent(new HoverEvent.ShowText(DelegatedComponent.lazy(() -> StackTraceTextKt.stackTraceText(throwable))));
 
             return PlainText.of(message == null ?
-                "Unknown error (" + throwable.getClass().getName() + ")" :
+                "未知错误（" + throwable.getClass().getName() + "）" :
                 message, style);
         };
 

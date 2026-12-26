@@ -233,7 +233,7 @@
         <img
                 class="icon"
                 src={icon ?? `img/clickgui/icon-${category.toLowerCase()}.svg`}
-                alt="icon"
+                alt="图标"
                 on:error={showFallbackIcon}
         />
         <span class="category">{tCategory(category)}</span>

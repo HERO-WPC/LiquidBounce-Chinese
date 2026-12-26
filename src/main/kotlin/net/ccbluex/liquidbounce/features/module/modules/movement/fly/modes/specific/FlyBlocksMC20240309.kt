@@ -135,7 +135,7 @@ object FlyBlocksMC20240309 : Mode("NcpClip") {
             // Disable the module
             ModuleFly.enabled = false
 
-            notification("Fly", "You have exceeded the maximum distance.",
+            notification("Fly", "你已超出最大距离。",
                 NotificationEvent.Severity.ERROR)
             return@tickHandler
         }

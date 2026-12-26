@@ -1617,6 +1617,19 @@ export const settingNames: Record<string, string> = {
     "ZoneFill": "区域填充",
     "ZoneOutline": "区域轮廓",
     "Zoom": "缩放",
+    // HUD 组件设置补充
+    "Compass": "指南针",
+    "Clock": "时钟",
+    "Decorations": "装饰",
+    "Font": "字体",
+    "IconPosition": "图标位置",
+    "ItemAlignment": "物品对齐",
+    "ReplaceRegex": "替换正则",
+    "ReplaceWith": "替换为",
+    "Severities": "通知级别",
+    "ShowEmpty": "显示空槽位",
+    "ShowTags": "显示标签",
+    "URL": "链接",
 };
 
 export const choiceNames: Record<string, string> = {
@@ -2361,6 +2374,35 @@ export const choiceNames: Record<string, string> = {
     "XZMove": "XZ 移动",
     "XZSpeed": "XZ 速度",
     "YChange": "Y 变化",
+    // 客户端/HUD 组件选项补充
+    "DISABLED": "已禁用",
+    "ENABLED": "已启用",
+    "ERROR": "错误",
+    "INFO": "信息",
+    "SUCCESS": "成功",
+    "Score": "分数",
+    // 单人游戏筛选值
+    "Adventure": "冒险模式",
+    "Easy": "简单",
+    "Hard": "困难",
+    "Peaceful": "和平",
+    "Spectator": "旁观模式",
+    "Survival": "生存模式",
+    // 服务器资源包策略
+    "Disabled": "禁用",
+    // 客户端语言选项
+    "English (US)": "英语（美国）",
+    "English (Pirate)": "英语（海盗）",
+    "German": "德语",
+    "Japanese": "日语",
+    "Chinese (Simplified)": "简体中文",
+    "Chinese (Traditional)": "繁体中文",
+    "Russian": "俄语",
+    "Ukrainian": "乌克兰语",
+    "Portuguese (Brazil)": "葡萄牙语（巴西）",
+    "Turkish": "土耳其语",
+    "Dutch (Netherlands)": "荷兰语（荷兰）",
+    "Dutch (Belgium)": "荷兰语（比利时）",
 };
 
 const SPACED_NAME_REGEX = /[A-Z]?[a-z]+|[A-Z]+[0-9]+|[0-9]+|[A-Z]+(?![a-z])/g;

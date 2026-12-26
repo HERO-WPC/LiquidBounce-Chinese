@@ -22,7 +22,7 @@
     <div class="modal-wrapper" transition:fade|global={{duration: 140}} use:portal>
         <div class="modal" in:fly|global={{duration: 180, y: -20}} out:fade|global={{duration: 120}}>
             <button class="button-modal-close" on:click={handleClick}>
-                <img src="img/menu/icon-close.svg" alt="close">
+                <img src="img/menu/icon-close.svg" alt="关闭">
             </button>
 
             <div class="title">{title}</div>

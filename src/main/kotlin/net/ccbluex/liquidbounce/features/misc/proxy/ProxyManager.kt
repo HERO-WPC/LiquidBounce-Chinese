@@ -119,7 +119,7 @@ object ProxyManager : Config("proxy"), EventListener {
         },
         failure = {
             logger.error("Failed to check proxy", it)
-            EventManager.callEvent(ProxyCheckResultEvent(proxy, error = it.message ?: "Unknown error"))
+            EventManager.callEvent(ProxyCheckResultEvent(proxy, error = it.message ?: "未知错误"))
         }
     )
 

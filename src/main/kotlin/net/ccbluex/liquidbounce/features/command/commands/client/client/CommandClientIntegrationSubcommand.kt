@@ -41,7 +41,7 @@ object CommandClientIntegrationSubcommand {
         literal("integration") {
             literal("reset") {
                 exec {
-                    chat(regular("Resetting client browser..."))
+                    chat(regular("正在重置客户端浏览器..."))
                     ScreenManager.update()
                     1
                 }
@@ -61,18 +61,18 @@ object CommandClientIntegrationSubcommand {
     }
 
     private fun menu(): Int {
-        chat(variable("Client Integration"))
+        chat(variable("客户端集成"))
         val baseUrl = ThemeManager.getScreenLocation().url
 
         chat(
-            regular("Base URL: ")
+            regular("基础 URL：")
                 .append(
                     variable(baseUrl)
                         .underline(true)
                         .onClick(ClickEvent.OpenUrl(URI(baseUrl)))
                         .onHover(
                             HoverEvent.ShowText(
-                                regular("Click to open the integration URL in your browser.")
+                                regular("点击在浏览器中打开集成 URL。")
                             )
                         )
                 ),
@@ -82,7 +82,7 @@ object CommandClientIntegrationSubcommand {
         )
 
         chat(metadata = MessageMetadata(prefix = false))
-        chat(regular("Integration Menu:"))
+        chat(regular("集成菜单："))
         for (screenType in CustomScreenType.entries) {
             val url = runCatching {
                 ThemeManager.getScreenLocation(screenType, true)
@@ -90,35 +90,35 @@ object CommandClientIntegrationSubcommand {
             val upperFirstName = screenType.routeName.replaceFirstChar { it.uppercase() }
 
             chat(
-                regular("-> $upperFirstName (")
+                regular("→ $upperFirstName（")
                     .append(
-                        variable("Browser")
+                        variable("浏览器")
                             .underline(true)
                             .onClick(ClickEvent.OpenUrl(URI(url)))
                             .onHover(
                                 HoverEvent.ShowText(
-                                    regular("Click to open the URL in your browser.")
+                                    regular("点击在浏览器中打开该 URL。")
                                 )
                             )
                     )
                     .append(DEFAULT_SEPARATOR)
                     .append(
-                        variable("Clipboard")
+                        variable("剪贴板")
                             .copyable(
                                 copyContent = url, hover = HoverEvent.ShowText(
-                                    regular("Click to copy the URL to your clipboard.")
+                                    regular("点击将 URL 复制到剪贴板。")
                                 )
                             )
                             .underline(true)
                     )
-                    .append(regular(")")),
+                    .append(regular("）")),
                 metadata = MessageMetadata(
                     prefix = false
                 )
             )
         }
 
-        chat(variable("Hint: You can also access the integration from another device.").italic(true))
+        chat(variable("提示：你也可以从其他设备访问集成界面。").italic(true))
         return 1
     }
 }

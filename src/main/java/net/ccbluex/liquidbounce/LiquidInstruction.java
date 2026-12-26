@@ -58,20 +58,20 @@ public final class LiquidInstruction {
   }
 
   public static void main(String[] args) {
-    var buttons = new String[]{"Manual installation guide", "Download LiquidLauncher", "Open GitHub", "Open Discord", "Close"};
+    var buttons = new String[]{"手动安装指南", "下载 LiquidLauncher", "打开 GitHub", "打开 Discord", "关闭"};
 
     var result = JOptionPane.showOptionDialog(
         null,
         """
-            Welcome to %s!
+            欢迎使用 %s！
 
-            This file is a Fabric mod, you should use it with a launcher and Fabric.
+            这是一个 Fabric 模组，你需要通过启动器和 Fabric 来使用它。
 
-            You can click the button below to open the manual installation guide, or download the LiquidLauncher.
-            If you need help, you can join our Discord server for support.
-            If you found any bugs or have any feature requests, please report them on our GitHub repository.
+            你可以点击下方按钮打开手动安装指南，或下载 LiquidLauncher。
+            如需帮助，可以加入我们的 Discord 服务器获取支持。
+            如果发现 Bug 或有功能建议，请在 GitHub 仓库中反馈。
             """.formatted(LiquidBounce.CLIENT_NAME),
-        LiquidBounce.CLIENT_NAME + " by " + LiquidBounce.CLIENT_AUTHOR + " (" + GitInfo.version() + ")",
+        LiquidBounce.CLIENT_NAME + "，作者：" + LiquidBounce.CLIENT_AUTHOR + "（" + GitInfo.version() + "）",
         JOptionPane.DEFAULT_OPTION,
         JOptionPane.INFORMATION_MESSAGE,
         loadIcons().findFirst().orElse(null),

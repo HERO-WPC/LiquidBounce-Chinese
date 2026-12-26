@@ -1,7 +1,8 @@
 <script lang="ts">
 
     import type {HudComponentCatalogEntry} from "../../../../../integration/types";
-    import {convertToSpacedString, spaceSeperatedNames} from "../../../../../theme/theme_config";
+    import {spaceSeperatedNames} from "../../../../../theme/theme_config";
+    import {tHudComponentDescription, tHudComponentName} from "../component_localization";
 
     interface Props {
         component: HudComponentCatalogEntry,
@@ -17,8 +18,8 @@
         disabled={!component.canAdd}
         onclick={() => onselect(component)}
 >
-    <span class="name">{$spaceSeperatedNames ? convertToSpacedString(component.name) : component.name}</span>
-    <span class="description">{component.description}</span>
+    <span class="name">{tHudComponentName(component.name, $spaceSeperatedNames)}</span>
+    <span class="description">{tHudComponentDescription(component.description)}</span>
 </button>
 
 <style lang="scss">

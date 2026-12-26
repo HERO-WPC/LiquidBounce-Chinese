@@ -23,11 +23,11 @@
                 <RippleLoader />
             </div>
         {/if}
-        <img class="preview" on:load={() => previewImageLoaded = true} src={image} alt="preview">
+        <img class="preview" on:load={() => previewImageLoaded = true} src={image} alt="预览">
         <span class="text" class:visible={imageText !== null && imageTextBackgroundColor !== null}
               style="background-color: {imageTextBackgroundColor};">{imageText}</span>
         {#if favorite}
-            <img class="favorite-mark" src="img/menu/icon-favorite-mark.svg" alt="fav">
+            <img class="favorite-mark" src="img/menu/icon-favorite-mark.svg" alt="收藏">
         {/if}
     </div>
     <div class="title">

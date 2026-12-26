@@ -10,7 +10,7 @@
 </script>
 
 <div class="taco">
-    <img src="img/hud/taco/taco.gif" alt="taco no load :(("
+    <img src="img/hud/taco/taco.gif" alt="塔可加载失败 :(("
          class:transition={left < window.innerWidth + 100 && left > -100} style="left: {left}px">
 </div>
 

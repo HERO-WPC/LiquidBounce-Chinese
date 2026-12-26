@@ -9,6 +9,7 @@
     import {fly} from "svelte/transition";
     import Module from "./Module.svelte";
     import type {KeyEvent, ModuleToggleEvent} from "../../../../integration/events";
+    import {tCategory} from "../../../clickgui/localization";
 
     let modules: TModule[] = [];
     let groupedModules: GroupedModules = {};
@@ -23,7 +24,7 @@
         groupedModules = groupByCategory(modules);
         categories = Object.keys(groupedModules).sort(
             (a, b) =>
-                getTextWidth(b, "Inter 14px") - getTextWidth(a, "Inter 14px"),
+                getTextWidth(tCategory(b), "Inter 14px") - getTextWidth(tCategory(a), "Inter 14px"),
         );
     });
 

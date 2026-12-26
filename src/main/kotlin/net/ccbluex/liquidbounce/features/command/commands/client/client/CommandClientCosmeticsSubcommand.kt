@@ -47,7 +47,7 @@ object CommandClientCosmeticsSubcommand {
     private suspend fun refresh() {
         chat(
             regular(
-                "Refreshing cosmetics..."
+                "正在刷新外观..."
             )
         )
         CosmeticService.carriersCosmetics.clear()
@@ -56,14 +56,14 @@ object CommandClientCosmeticsSubcommand {
         CosmeticService.refreshCarriers(force = true).onSuccess {
             chat(
                 regular(
-                    "Cosmetics have been refreshed."
+                    "外观已刷新。"
                 )
             )
         }.onFailure { error ->
             val reason = error.httpException?.let { "the API answered with code ${it.code}" }
                 ?: error.message
                 ?: error.javaClass.simpleName
-            chat(markAsError("Failed to refresh cosmetics: $reason"))
+            chat(markAsError("刷新外观失败：$reason"))
         }
     }
 }

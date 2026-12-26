@@ -75,7 +75,7 @@ private fun Route.getAccounts() = get {
 private fun Route.postNewMicrosoftAccount() = post("/device-code") {
     AccountManager.newMicrosoftAccountViaDeviceCode {
         browseUrl(it)
-        EventManager.callEvent(AccountManagerMessageEvent("Opened login url in browser"))
+        EventManager.callEvent(AccountManagerMessageEvent("已在浏览器中打开登录链接"))
     }
     call.respond(HttpStatusCode.NoContent)
 }
@@ -85,7 +85,7 @@ private fun Route.postClipboardMicrosoftAccount() = post("/device-code/clipboard
     AccountManager.newMicrosoftAccountViaDeviceCode {
         mc.execute {
             mc.keyboardHandler.clipboard = it
-            EventManager.callEvent(AccountManagerMessageEvent("Copied login url to clipboard"))
+            EventManager.callEvent(AccountManagerMessageEvent("已将登录链接复制到剪贴板"))
         }
     }
     call.respond(HttpStatusCode.NoContent)
@@ -94,7 +94,7 @@ private fun Route.postClipboardMicrosoftAccount() = post("/device-code/clipboard
 // POST /api/v1/client/accounts/new/microsoft/webview
 private fun Route.postWebViewMicrosoftAccount() = post("/webview") {
     AccountManager.newMicrosoftAccountViaWebView()
-    EventManager.callEvent(AccountManagerMessageEvent("Opened Microsoft sign-in window"))
+    EventManager.callEvent(AccountManagerMessageEvent("已打开 Microsoft 登录窗口"))
     call.respond(HttpStatusCode.NoContent)
 }
 
@@ -116,7 +116,7 @@ private fun Route.postCookieMicrosoftAccount() = post("/cookie") {
         val path = try {
             Path.of(filePath)
         } catch (_: InvalidPathException) {
-            EventManager.callEvent(AccountManagerAdditionResultEvent(error = "Invalid cookie file path!"))
+            EventManager.callEvent(AccountManagerAdditionResultEvent(error = "Cookie 文件路径无效！"))
             call.respond(HttpStatusCode.NoContent)
             return@post
         }

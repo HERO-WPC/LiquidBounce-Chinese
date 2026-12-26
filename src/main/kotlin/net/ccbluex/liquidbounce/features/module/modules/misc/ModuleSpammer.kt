@@ -146,7 +146,7 @@ object ModuleSpammer : ClientModule("Spammer", ModuleCategories.MISC, disableOnQ
                 val chosenMessage = try {
                     message.activeMode.nextMessage()
                 } catch (e: Exception) {
-                    chat(markAsError("Failed to get spammer message: $e"))
+                    chat(markAsError("获取刷屏消息失败：$e"))
                     return@repeat
                 }
 
@@ -170,7 +170,7 @@ object ModuleSpammer : ClientModule("Spammer", ModuleCategories.MISC, disableOnQ
 
     private fun sendMessageOrCommand(text: String) {
         if (text.length > MAX_CHARS) {
-            chat("Spammer message is too long! (Max $MAX_CHARS characters)")
+            chat("刷屏消息过长！（最多 $MAX_CHARS 个字符）")
             return
         }
 

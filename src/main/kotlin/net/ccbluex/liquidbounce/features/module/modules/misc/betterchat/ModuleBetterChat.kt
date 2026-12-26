@@ -103,7 +103,7 @@ object ModuleBetterChat : ClientModule("BetterChat", ModuleCategories.RENDER, al
                 if (notify) {
                     notification(
                         "ChatCopy",
-                        "The line is copied",
+                        "已复制该行",
                         NotificationEvent.Severity.SUCCESS
                     )
                 }

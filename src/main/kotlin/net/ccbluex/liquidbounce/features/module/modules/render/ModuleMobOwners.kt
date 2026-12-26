@@ -62,7 +62,7 @@ object ModuleMobOwners : ClientModule("MobOwners", ModuleCategories.RENDER) {
             ?: getFromMojangApi(ownerId)
     }
 
-    private val LOADING_TEXT = "Loading..."
+    private val LOADING_TEXT = "加载中..."
         .withFormat(Style.EMPTY.withItalic(true))
 
     private val FAILED_TEXT = "Failed to query Mojang API"

@@ -114,7 +114,7 @@ private fun Route.postConnect() = post("/connect") {
 
     val serverConnectRequest = call.receive<ServerConnectRequest>()
     val serverInfo = serverList.getByAddress(serverConnectRequest.address)
-        ?: ServerData("Unknown Server", serverConnectRequest.address, ServerData.Type.OTHER)
+        ?: ServerData("未知服务器", serverConnectRequest.address, ServerData.Type.OTHER)
 
     val serverAddress = ServerAddress.parseString(serverInfo.ip)
 

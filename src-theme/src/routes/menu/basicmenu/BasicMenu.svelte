@@ -9,10 +9,10 @@
 <div class="basic-menu" in:fly|global={{duration: 180, x: -24}}>
     <div class="buttons">
         <ButtonContainer vertical>
-            <IconButton title="Full Mode" icon="liquidbounce" on:click={toggleBasicMode}/>
-            <IconButton title="Click GUI" icon="clickgui" on:click={() => openScreen("clickgui")}/>
-            <IconButton title="Alt Manager" icon="user" on:click={() => openScreen("altmanager")}/>
-            <IconButton title="Proxy Manager" icon="proxymanager" on:click={() => openScreen("proxymanager")}/>
+            <IconButton title="完整模式" icon="liquidbounce" on:click={toggleBasicMode}/>
+            <IconButton title="点击界面" icon="clickgui" on:click={() => openScreen("clickgui")}/>
+            <IconButton title="账户管理" icon="user" on:click={() => openScreen("altmanager")}/>
+            <IconButton title="代理管理" icon="proxymanager" on:click={() => openScreen("proxymanager")}/>
         </ButtonContainer>
     </div>
 </div>

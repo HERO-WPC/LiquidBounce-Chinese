@@ -1,13 +1,18 @@
 <script lang="ts">
+    import {tNotificationMessage, tNotificationTitle} from "./notification_localization";
+
     export let title: string;
     export let message: string;
     export let severity: string;
+
+    $: displayTitle = tNotificationTitle(title);
+    $: displayMessage = tNotificationMessage(message, severity);
 </script>
 
 <div class="notification">
     <div class="icon {severity.toString().toLowerCase()}"></div>
-    <div class="title">{title}</div>
-    <div class="message">{message}</div>
+    <div class="title">{displayTitle}</div>
+    <div class="message">{displayMessage}</div>
 </div>
 
 <style lang="scss">

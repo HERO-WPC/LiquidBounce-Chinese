@@ -125,7 +125,7 @@ private fun Route.postClipboardProxy() = post("/clipboard") {
                 // Nothing to import is a user mistake, not a failure worth a stack trace
                 EventManager.callEvent(ProxyCheckResultEvent(
                     null,
-                    error = "Clipboard is empty. Copy a proxy address before importing."
+                    error = "剪贴板为空，请先复制代理地址再导入。"
                 ))
                 return@execute
             }
@@ -144,7 +144,7 @@ private fun Route.postClipboardProxy() = post("/clipboard") {
             ProxyManager.validateProxy(proxy)
         } catch (e: Exception) {
             logger.error("Failed to add proxy from clipboard.", e)
-            EventManager.callEvent(ProxyCheckResultEvent(null, error = e.message ?: "Unknown error"))
+            EventManager.callEvent(ProxyCheckResultEvent(null, error = e.message ?: "未知错误"))
         }
     }
 

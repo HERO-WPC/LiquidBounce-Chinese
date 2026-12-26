@@ -111,7 +111,7 @@ object CommandLocalConfig : CommandRegistrar {
             pagedList(
                 pageSize = 8,
                 header = {
-                    highlight("Local Configs:")
+                    highlight("本地配置：")
                 },
                 items = {
                     ConfigSystem.userConfigsFolder.listFiles { _, name ->
@@ -174,7 +174,7 @@ object CommandLocalConfig : CommandRegistrar {
 
     private fun hoverText(file: File, settingName: String) =
         textOf(
-            "Click to load ".asPlainText(ChatFormatting.GRAY),
+            "点击加载 ".asPlainText(ChatFormatting.GRAY),
             settingName.asPlainText(Style.EMPTY + ChatFormatting.AQUA + ChatFormatting.BOLD),
             PlainText.NEW_LINE,
             AsyncLoadingText(

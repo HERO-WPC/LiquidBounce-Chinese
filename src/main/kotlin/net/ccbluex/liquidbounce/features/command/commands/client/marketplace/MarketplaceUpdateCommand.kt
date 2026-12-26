@@ -81,7 +81,7 @@ object MarketplaceUpdateCommand {
             logger.error("Failed to update item ${item.id}", e)
 
             throw CommandException(
-                t("error.updateFailed", variable(item.address), variable(e.message ?: "Unknown error"))
+                t("error.updateFailed", variable(item.address), variable(e.message ?: "未知错误"))
             )
         }
     }
@@ -97,7 +97,7 @@ object MarketplaceUpdateCommand {
                 t(
                     "error.updateFailed",
                     variable(result.item.address),
-                    variable(result.error.message ?: "Unknown error")
+                    variable(result.error.message ?: "未知错误")
                 )
             )
         }

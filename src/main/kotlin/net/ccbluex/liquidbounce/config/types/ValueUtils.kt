@@ -77,7 +77,7 @@ fun <V> FileValue.toTextureProperty(
             } catch (e: Exception) {
                 val message = "Failed to load texture from '${file.name}' for ${owner.name}"
                 if (owner.running && printErrorToChat) {
-                    chat("$message (${e.javaClass.simpleName})".asPlainText(ChatFormatting.RED))
+                    chat("$message（${e.javaClass.simpleName}）".asPlainText(ChatFormatting.RED))
                 }
                 logger.error(message, e)
             }

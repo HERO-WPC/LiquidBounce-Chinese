@@ -179,7 +179,7 @@ object DebugCombatRecorder : ModuleDebugRecorder.DebugRecorderMode<CombatSample>
 
         val sampleBuffer = buffer ?: return@sequenceHandler
         sampleBuffer.forEach(::recordPacket)
-        chat("Recorded ${sampleBuffer.size} samples for ${entity.name.string}".asPlainText())
+        chat("已记录 ${sampleBuffer.size} 个样本（目标：${entity.name.string}）".asPlainText())
     }
 
     @Suppress("unused")

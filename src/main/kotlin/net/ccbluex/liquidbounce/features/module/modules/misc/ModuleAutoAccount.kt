@@ -86,12 +86,12 @@ object ModuleAutoAccount : ClientModule(
     }
 
     fun login() {
-        chat("login")
+        chat("正在登录")
         network.sendCommand("$loginCommand $password")
     }
 
     fun register() {
-        chat("register")
+        chat("正在注册")
         network.sendCommand(
             if (repeatPasswordOnRegister) "$registerCommand $password $password" else "$registerCommand $password",
         )

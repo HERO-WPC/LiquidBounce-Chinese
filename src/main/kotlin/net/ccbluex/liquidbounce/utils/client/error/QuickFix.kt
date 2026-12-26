@@ -35,8 +35,8 @@ class QuickFix(
 ) {
 
     val messages = mapOf(
-        "What you need" to whatYouNeed,
-        "What to do" to whatToDo
+        "你需要" to whatYouNeed,
+        "处理方法" to whatToDo
     ).filter { it.value != null }
 
 }

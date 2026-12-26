@@ -98,9 +98,9 @@ object CommandAddon : CommandRegistrar {
     }
 
     private fun featureSummary(addon: LiquidBounceAddon) = buildString {
-        append(addon.registeredModules.size).append(" modules, ")
-        append(addon.registeredNodes.count { it.redirect == null }).append(" commands, ")
-        append(addon.registeredCategories.size).append(" categories")
+        append(addon.registeredModules.size).append(" 个模块，")
+        append(addon.registeredNodes.count { it.redirect == null }).append(" 个命令，")
+        append(addon.registeredCategories.size).append(" 个分类")
     }
 
     private fun CmdI18n.reportPendingRestart() {

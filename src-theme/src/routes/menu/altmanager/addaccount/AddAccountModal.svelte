@@ -18,15 +18,15 @@
             icon: "icon-microsoft.svg",
             content: [
                 {
-                    title: "Web View",
+                    title: "内置浏览器",
                     content: WebViewTab
                 },
                 {
-                    title: "Device Code",
+                    title: "设备代码",
                     content: DeviceCodeTab
                 },
                 {
-                    title: "Credentials",
+                    title: "邮箱密码",
                     content: CredentialsTab
                 },
                 {
@@ -41,12 +41,12 @@
             content: TheAlteningAccountTab
         },
         {
-            title: "Cracked",
+            title: "离线账号",
             icon: "icon-cracked.png",
             content: CrackedAccountTab
         },
         {
-            title: "Session",
+            title: "会话",
             icon: "icon-session.svg",
             content: SessionAccountTab
         }
@@ -60,6 +60,6 @@
     }
 </script>
 
-<Modal title="Add Account" bind:visible={visible}>
+<Modal title="添加账户" bind:visible={visible}>
     <Tabs {tabs} {activeTab} onChangeTab={handleChangeTab}/>
 </Modal>

@@ -23,14 +23,14 @@ import net.minecraft.ChatFormatting
 
 enum class AutoSettingsStatusType(val displayName: String, val formatting: ChatFormatting) {
     @SerializedName("NotBypassing")
-    NOT_BYPASSING("Not Bypassing", ChatFormatting.RED),
+    NOT_BYPASSING("未绕过", ChatFormatting.RED),
 
     @SerializedName("Bypassing")
-    BYPASSING("Bypassing", ChatFormatting.GREEN),
+    BYPASSING("已绕过", ChatFormatting.GREEN),
 
     @SerializedName("Undetectable")
-    UNDETECTABLE("Undetectable", ChatFormatting.BLUE),
+    UNDETECTABLE("不可检测", ChatFormatting.BLUE),
 
     @SerializedName("Unknown")
-    UNKNOWN("Unknown", ChatFormatting.GOLD)
+    UNKNOWN("未知", ChatFormatting.GOLD)
 }

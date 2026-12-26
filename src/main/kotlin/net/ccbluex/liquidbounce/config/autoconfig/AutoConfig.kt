@@ -158,7 +158,7 @@ object AutoConfig {
         modules: Collection<ValueGroup> = []
     ) {
         chat(metadata = MessageMetadata(prefix = false))
-        chat("Auto Config".asPlainText(Style.EMPTY + ChatFormatting.LIGHT_PURPLE + ChatFormatting.BOLD))
+        chat("自动配置".asPlainText(Style.EMPTY + ChatFormatting.LIGHT_PURPLE + ChatFormatting.BOLD))
 
         val name = jsonObject.string("name") ?: throw IllegalArgumentException("Auto Config has no name")
         when (name) {
@@ -194,7 +194,7 @@ object AutoConfig {
         val serverAddress = metadata.serverAddress
         if (serverAddress != null) {
             chat(
-                regular("for server "),
+                regular("服务器："),
                 variable(serverAddress)
             )
         }
@@ -214,7 +214,7 @@ object AutoConfig {
 
         if (date != null || time != null) {
             chat(
-                regular("on "),
+                regular("时间："),
                 variable(if (!date.isNullOrBlank()) "$date " else ""),
                 variable(if (!time.isNullOrBlank()) time else "")
             )
@@ -222,14 +222,14 @@ object AutoConfig {
 
         if (author != null) {
             chat(
-                regular("by "),
+                regular("作者："),
                 variable(author)
             )
         }
 
         if (lbVersion != null) {
             chat(
-                regular("with $CLIENT_NAME "),
+                regular("使用 $CLIENT_NAME "),
                 variable(lbVersion),
                 regular(" "),
                 variable(lbCommit ?: "")
@@ -253,7 +253,7 @@ object AutoConfig {
         val matchesVersion = protocolVersion == pVersion
 
         chat(
-            regular("for protocol "),
+            regular("配置协议："),
             variable("$pName $pVersion")
                 .withStyle {
                     if (!matchesVersion) {
@@ -262,26 +262,26 @@ object AutoConfig {
                         it.applyFormat(ChatFormatting.GREEN)
                     }
                 },
-            regular(" and your current protocol is "),
+            regular("，当前协议："),
             variable("$protocolName $protocolVersion")
         )
 
         if (!matchesVersion) {
             notification(
-                "Auto Config",
-                "The auto config was made for protocol $pName, " +
-                    "but your current protocol is $protocolName",
+                "自动配置",
+                "该自动配置适用于协议 $pName，" +
+                    "但当前协议为 $protocolName",
                 NotificationEvent.Severity.ERROR
             )
 
             if (usesViaFabricPlus) {
                 if (inGame) {
-                    chat(markAsError("Please reconnect to the server to apply the correct protocol."))
+                    chat(markAsError("请重新连接服务器以应用正确的协议。"))
                 } else {
                     selectProtocolVersion(pVersion)
                 }
             } else {
-                chat(markAsError("Please install ViaFabricPlus to apply the correct protocol."))
+                chat(markAsError("请安装 ViaFabricPlus 以应用正确的协议。"))
             }
         }
     }

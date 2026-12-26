@@ -1,5 +1,6 @@
 <script lang="ts">
     import {fade} from "svelte/transition";
+    import {tCategory} from "../../../clickgui/localization";
 
     export let name: string;
     export let selected: boolean;
@@ -19,7 +20,7 @@
         </span>
     </div>
     <div class="name">
-        {name}
+        {tCategory(name)}
     </div>
 </div>
 

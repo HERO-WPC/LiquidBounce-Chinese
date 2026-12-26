@@ -67,7 +67,7 @@ internal object FlyVerusB3896Damage : Mode("Verus-b3896-Damage", aliases = listO
         if (!gotDamage) {
             waitTicks(20)
             if (!gotDamage) {
-                chat("Failed to self-damage")
+                chat("未能对自己造成伤害")
                 shouldStop = true
             }
         }

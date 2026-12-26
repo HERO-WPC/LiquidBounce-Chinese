@@ -127,7 +127,7 @@ object BrowserBackendManager : EventListener {
         pendingSelection = selection
         logger.info("Asking which browser backend to use.")
         mc.execute { mc.gui.setScreen(BrowserSelectionScreen(selectableBackends, selection)) }
-        taskManager.launch("Browser") {
+        taskManager.launch("浏览器") {
             val picked = selection.await()
             pendingSelection = null
 

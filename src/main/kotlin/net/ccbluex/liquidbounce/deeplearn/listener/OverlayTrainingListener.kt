@@ -62,10 +62,10 @@ class OverlayTrainingListener(
         val progress = (progressCurrent.toFloat() / progressTotal.toFloat() * 100).toInt()
 
         val progressBar = textOf(
-            regular("Training Epoch "),
+            regular("训练轮次 "),
             variable("$numEpochs/$maxEpoch"),
             regular(" - "),
-            regular("Batch "),
+            regular("批次 "),
             variable("$progress%"),
             regular("\n".repeat(1)),
             "[".asPlainText(ChatFormatting.GRAY),

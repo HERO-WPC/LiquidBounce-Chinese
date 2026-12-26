@@ -32,7 +32,7 @@
     <div class="targethud" transition:fly={{ y: -10, duration: 150 }}>
         <div class="main-wrapper">
             <div class="avatar">
-                <img src="{REST_BASE}/api/v1/client/resource/skin?uuid={target.uuid}" alt="avatar" />
+                <img src="{REST_BASE}/api/v1/client/resource/skin?uuid={target.uuid}" alt="头像" />
             </div>
     
             <div class="name">{target.username}</div>
@@ -42,7 +42,7 @@
                     <img
                             class="icon"
                             src="img/hud/targethud/icon-health.svg"
-                            alt="health"
+                            alt="生命值"
                     />
                 </div>
                 {#if target.absorption > 0}
@@ -51,7 +51,7 @@
                         <img
                                 class="icon"
                                 src="img/hud/targethud/icon-absorption.svg"
-                                alt="absorption"
+                                alt="伤害吸收"
                         />
                     </div>
                 {/if}
@@ -60,7 +60,7 @@
                     <img
                             class="icon"
                             src="img/hud/targethud/icon-armor.svg"
-                            alt="armor"
+                            alt="盔甲"
                     />
                 </div>
             </div>

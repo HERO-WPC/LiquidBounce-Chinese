@@ -89,7 +89,7 @@ object ModuleAutoChatGame : ClientModule("AutoChatGame", ModuleCategories.MISC) 
 
     override fun onEnabled() {
         if (apiKey.isBlank()) {
-            chat("§cPlease enter your API key in the module settings.")
+            chat("§c请在模块设置中填写 API 密钥。")
             enabled = false
             return
         }
@@ -158,7 +158,7 @@ object ModuleAutoChatGame : ClientModule("AutoChatGame", ModuleCategories.MISC) 
         chatBuffer.clear()
         cooldownChronometer.reset()
 
-        chat("§aUnderstood question: $question")
+        chat("§a已理解问题：$question")
 
         val startAsk = System.currentTimeMillis()
 
@@ -179,14 +179,14 @@ object ModuleAutoChatGame : ClientModule("AutoChatGame", ModuleCategories.MISC) 
                 }
             }.onFailure {
                 logger.error("GPT AutoChatGame failed", it)
-                chat("§cFailed to answer question: ${it.message}")
+                chat("§c回答问题失败：${it.message}")
             }.getOrNull()
         } ?: return@tickHandler
 
-        chat("§aAnswer: $answer, took ${System.currentTimeMillis() - startAsk}ms.")
+        chat("§a答案：$answer，耗时 ${System.currentTimeMillis() - startAsk} 毫秒。")
 
         val delay = delayResponse.random()
-        chat("§aAnswering question: $answer, waiting for ${delay}ms.")
+        chat("§a正在回答问题：$answer，等待 ${delay} 毫秒。")
         delay(delay.milliseconds)
 
         // Send answer

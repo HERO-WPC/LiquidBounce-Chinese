@@ -19,6 +19,7 @@
     import {isLoggingIn} from "../../../altmanager/altmanager_store";
     import {isAnniversary} from "../../../../../util/utils";
     import {escapeLayer} from "../../../../../integration/escape";
+    import {tChoice} from "../../../../clickgui/setting_localization";
 
     let username = "";
     let service = "";
@@ -94,8 +95,8 @@
 
     async function login(account: Account) {
         notification.set({
-            title: "AltManager",
-            message: "Logging in...",
+            title: "账户管理",
+            message: "正在登录...",
             error: false
         });
 
@@ -120,34 +121,34 @@
             </div>
         {:else}
             <div class="avatar-wrapper">
-                <object data={avatar} type="image/png" class="avatar" aria-label="avatar" in:fade={{ duration: 140 }}>
+                <object data={avatar} type="image/png" class="avatar" aria-label="头像" in:fade={{ duration: 140 }}>
                     <img src="img/steve.png" alt=avatar class="avatar">
                 </object>
 
                 {#if isAnniversary() && inTitle}
-                    <img transition:fly={{duration: 180, y: -10}} class="party-hat" src="img/anniversary/party-hat.svg" alt="party-hat">
+                    <img transition:fly={{duration: 180, y: -10}} class="party-hat" src="img/anniversary/party-hat.svg" alt="派对帽">
                 {/if}
             </div>
         {/if}
         <div class="username">{username}</div>
         <div class="account-type">
             {#if online}
-                <span class="online">{service}</span>
+                <span class="online">{tChoice(service)}</span>
             {:else}
-                <span class="offline">{service}</span>
+                <span class="offline">{tChoice(service)}</span>
             {/if}
         </div>
         <div class="buttons">
             <button class="icon-button" type="button" on:click={loginWithRandomUsername}>
-                <ToolTip text="Random username"/>
+                <ToolTip text="随机用户名"/>
 
-                <img class="icon" src="img/menu/account/icon-random.svg" alt="random username">
+                <img class="icon" src="img/menu/account/icon-random.svg" alt="随机用户名">
             </button>
             <button class="icon-button" disabled={inAccountManager} type="button"
                     on:click={() => openScreen("altmanager")}>
-                <ToolTip text="Change account"/>
+                <ToolTip text="切换账户"/>
 
-                <img class="icon" src="img/menu/icon-pen.svg" alt="change account">
+                <img class="icon" src="img/menu/icon-pen.svg" alt="切换账户">
             </button>
         </div>
     </div>
@@ -155,7 +156,7 @@
     {#if expanded}
         <div class="quick-switcher" transition:fade|global={{ duration: 140 }}>
             <!-- svelte-ignore a11y_autofocus -->
-            <input type="text" autofocus class="account-search" placeholder="Search..." bind:value={searchQuery}>
+            <input type="text" autofocus class="account-search" placeholder="搜索..." bind:value={searchQuery}>
 
             {#if accounts.length > 0}
                 {#if renderedAccounts.length > 0}
@@ -166,15 +167,15 @@
                                  class:active={a.username === username}>
                                 <Avatar url={a.avatar}/>
                                 <div class="username">{a.username}</div>
-                                <div class="type">{a.type}</div>
+                                <div class="type">{tChoice(a.type)}</div>
                             </div>
                         {/each}
                     </div>
                 {:else}
-                    <div class="placeholder">No results</div>
+                    <div class="placeholder">无结果</div>
                 {/if}
             {:else}
-                <div class="placeholder">Account list is empty</div>
+                <div class="placeholder">账户列表为空</div>
             {/if}
         </div>
     {/if}

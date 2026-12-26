@@ -92,7 +92,7 @@ object CommandFriend : CommandRegistrar {
                                 .italic(true)
 
                             val removeCommand = CommandManager.GlobalSettings.prefix + "friend remove ${friend.name}"
-                            val removeText = regular("Remove ${friend.name}")
+                            val removeText = regular("移除 ${friend.name}")
 
                             val removeButton = regular("[X]")
                                 .withStyle(ChatFormatting.RED)

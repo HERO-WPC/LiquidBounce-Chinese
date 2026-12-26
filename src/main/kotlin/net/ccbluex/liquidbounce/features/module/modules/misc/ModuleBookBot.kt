@@ -87,7 +87,7 @@ object ModuleBookBot : ClientModule("BookBot", ModuleCategories.EXPLOIT, disable
     }
 
     private object Sign : ToggleableValueGroup(ModuleBookBot, "Sign", true) {
-        val bookName by text("Name", "Generated book #%count%")
+        val bookName by text("Name", "生成的书籍 #%count%")
     }
 
     init {

@@ -56,8 +56,8 @@ object AutoQueueGommeDuels : Mode("GommeDuels") {
         get() = presets
 
     override fun enable() {
-        chat(regular("Please set your server language to German (DE) to use AutoPlay"))
-        chat(regular("AutoPlay will automatically queue for Duels and re-join if you get disconnected"))
+        chat(regular("请将服务器语言设置为德语（DE）以使用自动排队"))
+        chat(regular("自动排队会自动排队决斗，并在断线后重新加入"))
         super.enable()
     }
 
@@ -79,7 +79,7 @@ object AutoQueueGommeDuels : Mode("GommeDuels") {
         if (!headerText.contains("GommeHD.net")) {
             inMatch = false
 
-            notification("AutoPlay", "Not on GommeHD.net", NotificationEvent.Severity.ERROR)
+            notification("AutoPlay", "不在 GommeHD.net 服务器上", NotificationEvent.Severity.ERROR)
             waitTicks(20)
             return@tickHandler
         }
@@ -102,20 +102,20 @@ object AutoQueueGommeDuels : Mode("GommeDuels") {
         }
 
         if (ev.message.contains("Du hast deine zuletzt genutzte Warteschlange für das Kit")) {
-            notification("AutoPlay", "Queue started", NotificationEvent.Severity.INFO)
+            notification("AutoPlay", "已开始排队", NotificationEvent.Severity.INFO)
         } else if (ev.message.contains("Du bist bereits in einer Warteschlange")) {
-            notification("AutoPlay", "Already in queue", NotificationEvent.Severity.ERROR)
+            notification("AutoPlay", "已在队列中", NotificationEvent.Severity.ERROR)
         } else if (ev.message.contains("Das Match kann beginnen")) {
-            notification("AutoPlay", "Match started", NotificationEvent.Severity.INFO)
+            notification("AutoPlay", "比赛开始", NotificationEvent.Severity.INFO)
             inMatch = true
         } else if (ev.message.contains("und das Match gewonnen")) {
-            notification("AutoPlay", "Match won", NotificationEvent.Severity.INFO)
+            notification("AutoPlay", "比赛获胜", NotificationEvent.Severity.INFO)
             inMatch = false
 
             waitMillis(2000)
             network.sendChat(winMessage)
         } else if (ev.message.contains("Du wurdest von") && ev.message.contains("getötet")) {
-            notification("AutoPlay", "Match lost", NotificationEvent.Severity.INFO)
+            notification("AutoPlay", "比赛失败", NotificationEvent.Severity.INFO)
             inMatch = false
 
             waitMillis(2000)
@@ -143,11 +143,11 @@ object AutoQueueGommeDuels : Mode("GommeDuels") {
         }
 
         if (duelsEntity == null) {
-            notification("AutoPlay", "Could not find Duels NPC", NotificationEvent.Severity.ERROR)
+            notification("AutoPlay", "未找到决斗 NPC", NotificationEvent.Severity.ERROR)
         } else {
             // I mean, we do not need any rotation for the lobby, right?
             interactEntity(duelsEntity)
-            notification("AutoPlay", "Interacted with Duels NPC", NotificationEvent.Severity.INFO)
+            notification("AutoPlay", "已与决斗 NPC 交互", NotificationEvent.Severity.INFO)
         }
 
         waitMillis(5000)

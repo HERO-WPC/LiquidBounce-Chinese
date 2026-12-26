@@ -71,13 +71,13 @@ object AccountManager : Config("Accounts"), EventListener {
 
     suspend fun loginAccount(id: Int) {
         if (!loggingIn.compareAndSet(false, true)) {
-            EventManager.callEvent(AccountManagerLoginResultEvent(error = "Logging in already started!"))
+            EventManager.callEvent(AccountManagerLoginResultEvent(error = "登录已在进行中！"))
             return
         }
 
         try {
             val account = withContext(Dispatchers.Main) { accounts.getOrNull(id) } ?: run {
-                EventManager.callEvent(AccountManagerLoginResultEvent(error = "Account not found!"))
+                EventManager.callEvent(AccountManagerLoginResultEvent(error = "未找到账户！"))
                 return
             }
 
@@ -132,7 +132,7 @@ object AccountManager : Config("Accounts"), EventListener {
     } catch (e: Exception) {
         logger.error("Failed to login into account", e)
         withContext(Dispatchers.Main) {
-            EventManager.callEvent(AccountManagerLoginResultEvent(error = e.message ?: "Unknown error"))
+            EventManager.callEvent(AccountManagerLoginResultEvent(error = e.message ?: "未知错误"))
         }
     }
 
@@ -141,12 +141,12 @@ object AccountManager : Config("Accounts"), EventListener {
      */
     suspend fun newCrackedAccount(username: String, online: Boolean = false) {
         if (username.isEmpty()) {
-            EventManager.callEvent(AccountManagerAdditionResultEvent(error = "Username is empty!"))
+            EventManager.callEvent(AccountManagerAdditionResultEvent(error = "用户名不能为空！"))
             return
         }
 
         if (username.length > 16) {
-            EventManager.callEvent(AccountManagerAdditionResultEvent(error = "Username is too long!"))
+            EventManager.callEvent(AccountManagerAdditionResultEvent(error = "用户名过长！"))
             return
         }
 
@@ -156,7 +156,7 @@ object AccountManager : Config("Accounts"), EventListener {
 
         withContext(Dispatchers.Main) {
             if (accounts.any { it.username.equals(username, true) }) {
-                EventManager.callEvent(AccountManagerAdditionResultEvent(error = "Account already exists!"))
+                EventManager.callEvent(AccountManagerAdditionResultEvent(error = "账户已存在！"))
                 return@withContext
             }
 
@@ -170,12 +170,12 @@ object AccountManager : Config("Accounts"), EventListener {
 
     suspend fun loginCrackedAccount(username: String, online: Boolean = false) {
         if (username.isEmpty()) {
-            EventManager.callEvent(AccountManagerAdditionResultEvent(error = "Username is empty!"))
+            EventManager.callEvent(AccountManagerAdditionResultEvent(error = "用户名不能为空！"))
             return
         }
 
         if (username.length > 16) {
-            EventManager.callEvent(AccountManagerAdditionResultEvent(error = "Username is too long!"))
+            EventManager.callEvent(AccountManagerAdditionResultEvent(error = "用户名过长！"))
             return
         }
 
@@ -240,7 +240,7 @@ object AccountManager : Config("Accounts"), EventListener {
                 handleNewMicrosoftAccount(it)
             }.onFailure {
                 logger.error("Failed to create new account", it)
-                EventManager.callEvent(AccountManagerAdditionResultEvent(error = it.message ?: "Unknown error"))
+                EventManager.callEvent(AccountManagerAdditionResultEvent(error = it.message ?: "未知错误"))
             }
         } finally {
             activeDeviceCode.compareAndSet(request, null)
@@ -254,7 +254,7 @@ object AccountManager : Config("Accounts"), EventListener {
     fun newMicrosoftAccountViaWebView() {
         if (!microsoftLoginInProgress.compareAndSet(false, true)) {
             EventManager.callEvent(
-                AccountManagerAdditionResultEvent(error = "A Microsoft sign-in is already in progress!")
+                AccountManagerAdditionResultEvent(error = "Microsoft 登录已在进行中！")
             )
             return
         }
@@ -264,7 +264,7 @@ object AccountManager : Config("Accounts"), EventListener {
         if (BrowserBackendManager.backend?.takeIf { it.isInitialized && it.supportsIncognito } == null) {
             microsoftLoginInProgress.set(false)
             EventManager.callEvent(
-                AccountManagerAdditionResultEvent(error = "The browser is not available, use another sign-in method")
+                AccountManagerAdditionResultEvent(error = "浏览器不可用，请使用其他登录方式")
             )
             return
         }
@@ -286,7 +286,7 @@ object AccountManager : Config("Accounts"), EventListener {
                 handleNewMicrosoftAccount(it)
             }.onFailure {
                 logger.error("Failed to create new account", it)
-                EventManager.callEvent(AccountManagerAdditionResultEvent(error = it.message ?: "Unknown error"))
+                EventManager.callEvent(AccountManagerAdditionResultEvent(error = it.message ?: "未知错误"))
             }
         }.invokeOnCompletion { microsoftLoginInProgress.set(false) }
     }
@@ -297,13 +297,13 @@ object AccountManager : Config("Accounts"), EventListener {
      */
     fun newMicrosoftAccountViaCredentials(email: String, password: String) {
         if (email.isEmpty() || password.isEmpty()) {
-            EventManager.callEvent(AccountManagerAdditionResultEvent(error = "Email and password are required!"))
+            EventManager.callEvent(AccountManagerAdditionResultEvent(error = "请输入邮箱和密码！"))
             return
         }
 
         if (!microsoftLoginInProgress.compareAndSet(false, true)) {
             EventManager.callEvent(
-                AccountManagerAdditionResultEvent(error = "A Microsoft sign-in is already in progress!")
+                AccountManagerAdditionResultEvent(error = "Microsoft 登录已在进行中！")
             )
             return
         }
@@ -315,20 +315,20 @@ object AccountManager : Config("Accounts"), EventListener {
                 handleNewMicrosoftAccount(it)
             }.onFailure {
                 logger.error("Failed to create new account", it)
-                EventManager.callEvent(AccountManagerAdditionResultEvent(error = it.message ?: "Unknown error"))
+                EventManager.callEvent(AccountManagerAdditionResultEvent(error = it.message ?: "未知错误"))
             }
         }.invokeOnCompletion { microsoftLoginInProgress.set(false) }
     }
 
     fun newMicrosoftAccountViaCookieFile(path: Path) {
         if (!Files.isRegularFile(path)) {
-            EventManager.callEvent(AccountManagerAdditionResultEvent(error = "Cookie file not found!"))
+            EventManager.callEvent(AccountManagerAdditionResultEvent(error = "未找到 Cookie 文件！"))
             return
         }
 
         val bytes = runCatching {
             if (Files.size(path) > MAX_COOKIE_FILE_BYTES) {
-                error("Cookie file is too large!")
+                error("Cookie 文件过大！")
             }
             Files.readAllBytes(path)
         }.getOrElse {
@@ -340,13 +340,13 @@ object AccountManager : Config("Accounts"), EventListener {
 
     fun newMicrosoftAccountViaCookies(fileName: String, fileBytes: ByteArray) {
         if (fileBytes.size > MAX_COOKIE_FILE_BYTES) {
-            EventManager.callEvent(AccountManagerAdditionResultEvent(error = "Cookie file is too large!"))
+            EventManager.callEvent(AccountManagerAdditionResultEvent(error = "Cookie 文件过大！"))
             return
         }
 
         if (!microsoftLoginInProgress.compareAndSet(false, true)) {
             EventManager.callEvent(
-                AccountManagerAdditionResultEvent(error = "A Microsoft sign-in is already in progress!")
+                AccountManagerAdditionResultEvent(error = "Microsoft 登录已在进行中！")
             )
             return
         }
@@ -359,7 +359,7 @@ object AccountManager : Config("Accounts"), EventListener {
                 throw e
             } catch (e: Exception) {
                 logger.error("Failed to import cookie account", e)
-                EventManager.callEvent(AccountManagerAdditionResultEvent(error = e.message ?: "Unknown error"))
+                EventManager.callEvent(AccountManagerAdditionResultEvent(error = e.message ?: "未知错误"))
             }
         }.invokeOnCompletion { microsoftLoginInProgress.set(false) }
     }
@@ -376,7 +376,7 @@ object AccountManager : Config("Accounts"), EventListener {
                 handleNewMicrosoftAccount(account)
             }.onFailure { error ->
                 logger.error("Failed to sign in with cookie entry '$entryName'", error)
-                lastError = error.message ?: "Unknown error"
+                lastError = error.message ?: "未知错误"
             }
         }
 
@@ -388,8 +388,8 @@ object AccountManager : Config("Accounts"), EventListener {
     private suspend fun handleNewMicrosoftAccount(account: MinecraftAccount) = withContext(Dispatchers.Main) {
         val profile = account.profile
         if (profile == null) {
-            logger.error("Failed to get profile")
-            EventManager.callEvent(AccountManagerAdditionResultEvent(error = "Failed to get profile"))
+            logger.error("获取账户信息失败")
+            EventManager.callEvent(AccountManagerAdditionResultEvent(error = "获取账户信息失败"))
             return@withContext
         }
 
@@ -420,7 +420,7 @@ object AccountManager : Config("Accounts"), EventListener {
                 val profile = account.profile
 
                 if (profile == null) {
-                    EventManager.callEvent(AccountManagerAdditionResultEvent(error = "Failed to get profile"))
+                    EventManager.callEvent(AccountManagerAdditionResultEvent(error = "获取账户信息失败"))
                     return@withContext
                 }
 
@@ -434,13 +434,13 @@ object AccountManager : Config("Accounts"), EventListener {
             throw e
         } catch (e: Exception) {
             logger.error("Failed to login into altening account (for add-process)", e)
-            EventManager.callEvent(AccountManagerAdditionResultEvent(error = e.message ?: "Unknown error"))
+            EventManager.callEvent(AccountManagerAdditionResultEvent(error = e.message ?: "未知错误"))
         }
     }
 
     suspend fun generateAlteningAccount(apiToken: String) {
         if (apiToken.isEmpty()) {
-            EventManager.callEvent(AccountManagerAdditionResultEvent(error = "Altening API Token is empty!"))
+            EventManager.callEvent(AccountManagerAdditionResultEvent(error = "TheAltening API 令牌为空！"))
             return
         }
 
@@ -451,7 +451,7 @@ object AccountManager : Config("Accounts"), EventListener {
                 val profile = account.profile
 
                 if (profile == null) {
-                    EventManager.callEvent(AccountManagerAdditionResultEvent(error = "Failed to get profile"))
+                    EventManager.callEvent(AccountManagerAdditionResultEvent(error = "获取账户信息失败"))
                     return@withContext
                 }
 
@@ -465,7 +465,7 @@ object AccountManager : Config("Accounts"), EventListener {
             throw e
         } catch (e: Exception) {
             logger.error("Failed to generate altening account", e)
-            EventManager.callEvent(AccountManagerAdditionResultEvent(error = e.message ?: "Unknown error"))
+            EventManager.callEvent(AccountManagerAdditionResultEvent(error = e.message ?: "未知错误"))
         }
     }
 
@@ -493,20 +493,20 @@ object AccountManager : Config("Accounts"), EventListener {
     }
 
     suspend fun favoriteAccount(id: Int) = withContext(Dispatchers.Main) {
-        val account = accounts.getOrNull(id) ?: error("Account not found!")
+        val account = accounts.getOrNull(id) ?: error("未找到账户！")
         account.favorite = true
         ConfigSystem.store(this@AccountManager)
     }
 
     suspend fun unfavoriteAccount(id: Int) = withContext(Dispatchers.Main) {
-        val account = accounts.getOrNull(id) ?: error("Account not found!")
+        val account = accounts.getOrNull(id) ?: error("未找到账户！")
         account.favorite = false
         ConfigSystem.store(this@AccountManager)
     }
 
     suspend fun swapAccounts(index1: Int, index2: Int) = withContext(Dispatchers.Main) {
-        val account1 = accounts.getOrNull(index1) ?: error("Account not found!")
-        val account2 = accounts.getOrNull(index2) ?: error("Account not found!")
+        val account1 = accounts.getOrNull(index1) ?: error("未找到账户！")
+        val account2 = accounts.getOrNull(index2) ?: error("未找到账户！")
         accounts[index1] = account2
         accounts[index2] = account1
         ConfigSystem.store(this@AccountManager)
@@ -530,7 +530,7 @@ object AccountManager : Config("Accounts"), EventListener {
 
     suspend fun newSessionAccount(token: String) {
         if (token.isEmpty()) {
-            EventManager.callEvent(AccountManagerAdditionResultEvent(error = "Token is empty!"))
+            EventManager.callEvent(AccountManagerAdditionResultEvent(error = "令牌不能为空！"))
             return
         }
 
@@ -539,20 +539,20 @@ object AccountManager : Config("Accounts"), EventListener {
         } catch (e: CancellationException) {
             throw e
         } catch (exception: Exception) {
-            EventManager.callEvent(AccountManagerAdditionResultEvent(error = exception.message ?: "Unknown error"))
+            EventManager.callEvent(AccountManagerAdditionResultEvent(error = exception.message ?: "未知错误"))
             return
         }
 
         val profile = account.profile
 
         if (profile == null) {
-            EventManager.callEvent(AccountManagerAdditionResultEvent(error = "Failed to get profile"))
+            EventManager.callEvent(AccountManagerAdditionResultEvent(error = "获取账户信息失败"))
             return
         }
 
         withContext(Dispatchers.Main) {
             if (accounts.any { it.username.equals(account.username, true) }) {
-                EventManager.callEvent(AccountManagerAdditionResultEvent(error = "Account already exists!"))
+                EventManager.callEvent(AccountManagerAdditionResultEvent(error = "账户已存在！"))
                 return@withContext
             }
 

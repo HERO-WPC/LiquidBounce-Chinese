@@ -34,8 +34,8 @@ object CommandClientLanguageSubcommand {
         literal("language") {
             literal("list") {
                 exec {
-                    chat(regular("Available languages:"))
-                    chat(texts = LanguageManager.languageCodes.mapToArray { regular("-> $it") })
+                    chat(regular("可用语言："))
+                    chat(texts = LanguageManager.languageCodes.mapToArray { regular("→ $it") })
                     1
                 }
             }
@@ -49,11 +49,11 @@ object CommandClientLanguageSubcommand {
                         val code = ctx.get(language)
                         val choice = LanguageManager.languageChoiceFromCode(code)
                         if (choice == null) {
-                            chat(regular("Language not found."))
+                            chat(regular("未找到该语言。"))
                             return@exec 1
                         }
 
-                        chat(regular("Setting language to ${choice.tag}..."))
+                        chat(regular("正在将语言切换为 ${choice.displayName}..."))
                         LanguageManager.clientLanguage = choice
 
                         ConfigSystem.store(GlobalManager)
@@ -63,7 +63,7 @@ object CommandClientLanguageSubcommand {
             }
             literal("unset") {
                 exec {
-                    chat(regular("Unset override language..."))
+                    chat(regular("正在取消语言覆盖..."))
                     LanguageManager.clientLanguage = LanguageManager.ClientLanguage.AUTO
                     ConfigSystem.store(GlobalManager)
                     1

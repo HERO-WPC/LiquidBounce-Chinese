@@ -19,7 +19,7 @@
 </script>
 
 <Tab>
-    <IconTextInput title="E-Mail" icon="user" bind:value={email}></IconTextInput>
-    <IconTextInput title="Password" icon="lock" type="password" bind:value={password}></IconTextInput>
-    <ButtonSetting {disabled} title="Link Account" on:click={addAccount} listenForEnter={true} inset={true} {loading}/>
+    <IconTextInput title="邮箱" icon="user" bind:value={email}></IconTextInput>
+    <IconTextInput title="密码" icon="lock" type="password" bind:value={password}></IconTextInput>
+    <ButtonSetting {disabled} title="关联账户" on:click={addAccount} listenForEnter={true} inset={true} {loading}/>
 </Tab>

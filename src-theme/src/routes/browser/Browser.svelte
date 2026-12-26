@@ -111,9 +111,9 @@
         <button on:click={handleForward}>&rarr;</button>
         <button on:click={handleReload}>&#x21bb;</button>
         <div class="address-bar">
-            <input id="url" bind:value={browser.url} on:keypress={onKeyPress} placeholder="Enter URL" />
+            <input id="url" bind:value={browser.url} on:keypress={onKeyPress} placeholder="输入网址" />
         </div>
-        <button on:click={handleGo}>Go</button>
-        <button on:click={handleForceReload}>Force Reload</button>
+        <button on:click={handleGo}>前往</button>
+        <button on:click={handleForceReload}>强制刷新</button>
     </div>
 {/if}

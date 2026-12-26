@@ -131,7 +131,11 @@ object CommandServerInfo : EventListener, CommandRegistrar {
         printStyledText("address", serverInfo?.ip?.hideSensitiveAddress())
         printStyledText("resolvedAddress", resolvedServerAddress?.hideSensitiveAddress())
         printStyledText("serverId", ServerObserver.serverId)
-        printStyledText("serverType", ServerObserver.serverType?.tag)
+        printStyledText("serverType", when (ServerObserver.serverType) {
+            ServerObserver.ServerType.PREMIUM -> "正版"
+            ServerObserver.ServerType.CRACKED -> "离线"
+            null -> null
+        })
         printStyledText("brand", network.serverBrand())
         printStyledText("advertisedVersion", advertisedVersion)
         printStyledText(

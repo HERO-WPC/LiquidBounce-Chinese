@@ -31,10 +31,10 @@ import net.minecraft.network.chat.Style
 
 private const val PROJECT_PACKAGE = "net.ccbluex.liquidbounce"
 
-private val causeLabel = "Caused by: ".asPlainText(
+private val causeLabel = "原因：".asPlainText(
     Style.EMPTY + ChatFormatting.RED + ChatFormatting.BOLD
 )
-private val suppressedLabel = "Suppressed: ".asPlainText(
+private val suppressedLabel = "被抑制：".asPlainText(
     Style.EMPTY + ChatFormatting.LIGHT_PURPLE + ChatFormatting.BOLD
 )
 
@@ -56,7 +56,7 @@ private fun Throwable.traceLines(
     if (this in seen) {
         return [textOf(
             lead.asPlainText(ChatFormatting.DARK_GRAY),
-            "[CIRCULAR REFERENCE: $this]".asPlainText(ChatFormatting.DARK_GRAY),
+            "[循环引用：$this]".asPlainText(ChatFormatting.DARK_GRAY),
         )]
     }
     seen += this
@@ -88,7 +88,7 @@ private fun frameText(lead: String, frame: StackTraceElement): Component {
 
     return buildText {
         this += lead.asPlainText(ChatFormatting.DARK_GRAY)
-        this += "at ".asPlainText(ChatFormatting.GRAY)
+        this += "位于 ".asPlainText(ChatFormatting.GRAY)
         frame.moduleName?.let { this += "$it/".asPlainText(ChatFormatting.DARK_GRAY) }
         this += frame.className.asPlainText(classColor)
         this += ".".asPlainText(ChatFormatting.DARK_GRAY)
@@ -107,9 +107,9 @@ private fun sourceText(frame: StackTraceElement): Component {
         this += "(".asPlainText(ChatFormatting.DARK_GRAY)
 
         when {
-            frame.isNativeMethod -> this += "Native Method".asPlainText(ChatFormatting.DARK_GRAY)
+            frame.isNativeMethod -> this += "本地方法".asPlainText(ChatFormatting.DARK_GRAY)
             fileName == null || frame.lineNumber < 0 ->
-                this += "Unknown Source".asPlainText(ChatFormatting.DARK_GRAY)
+                this += "未知源".asPlainText(ChatFormatting.DARK_GRAY)
             else -> {
                 this += fileName.asPlainText(ChatFormatting.GREEN)
                 this += ":".asPlainText(ChatFormatting.DARK_GRAY)

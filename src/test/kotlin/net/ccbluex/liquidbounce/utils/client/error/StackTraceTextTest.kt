@@ -40,8 +40,8 @@ class StackTraceTextTest {
         assertEquals(
             """
                 java.lang.RuntimeException: boom
-                  at net.ccbluex.liquidbounce.Foo.bar(Foo.kt:12)
-                  at java.base/java.lang.Thread.run(Unknown Source)
+                  位于 net.ccbluex.liquidbounce.Foo.bar(Foo.kt:12)
+                  位于 java.base/java.lang.Thread.run(未知源)
             """.trimIndent(),
             error.stackTraceText().string,
         )
@@ -58,8 +58,8 @@ class StackTraceTextTest {
         assertEquals(
             """
                 java.lang.RuntimeException: outer
-                  Suppressed: java.lang.IllegalStateException: suppressed
-                Caused by: java.lang.IllegalArgumentException: cause
+                  被抑制：java.lang.IllegalStateException: suppressed
+                原因：java.lang.IllegalArgumentException: cause
             """.trimIndent(),
             error.stackTraceText().string,
         )

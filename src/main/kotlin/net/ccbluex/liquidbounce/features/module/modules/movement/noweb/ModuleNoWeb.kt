@@ -55,8 +55,8 @@ object ModuleNoWeb : ClientModule("NoWeb", ModuleCategories.MOVEMENT) {
         if (ModuleAvoidHazards.enabled && ModuleAvoidHazards.cobWebs) {
             ModuleAvoidHazards.enabled = false
 
-            notification(
-                "Compatibility error", "NoWeb is incompatible with AvoidHazards",
+                notification(
+                    "兼容性错误", "NoWeb 与 AvoidHazards 不兼容",
                 NotificationEvent.Severity.ERROR
             )
             waitTicks(40)

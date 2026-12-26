@@ -44,7 +44,7 @@ fun translation(key: String, vararg args: Any?): MutableComponent =
 
 object LanguageManager : ValueGroup("Language") {
 
-    var clientLanguage by enumChoice("ClientLanguage", ClientLanguage.AUTO)
+    var clientLanguage by enumChoice("ClientLanguage", ClientLanguage.ZH_CN)
         .onChanged { _ ->
             loadLanguage(currentLanguageChoice())
             EventManager.callEvent(ClientLanguageChangedEvent())
@@ -56,20 +56,24 @@ object LanguageManager : ValueGroup("Language") {
             languageChoiceFromCode(mc.options.languageCode)
         }
 
-    enum class ClientLanguage(override val tag: String, val code: String? = null) : Tagged {
-        AUTO("Auto"),
-        EN_US("English (US)", "en_us"),
-        EN_PT("English (Pirate)", "en_pt"),
-        DE_DE("German", "de_de"),
-        JA_JP("Japanese", "ja_jp"),
-        ZH_CN("Chinese (Simplified)", "zh_cn"),
-        ZH_TW("Chinese (Traditional)", "zh_tw"),
-        RU_RU("Russian", "ru_ru"),
-        UA_UA("Ukrainian", "ua_ua"),
-        PT_BR("Portuguese (Brazil)", "pt_br"),
-        TR_TR("Turkish", "tr_tr"),
-        NL_NL("Dutch (Netherlands)", "nl_nl"),
-        NL_BE("Dutch (Belgium)", "nl_be"),
+    enum class ClientLanguage(
+        override val tag: String,
+        val code: String? = null,
+        val displayName: String = tag,
+    ) : Tagged {
+        AUTO("Auto", displayName = "自动"),
+        EN_US("English (US)", "en_us", "英语（美国）"),
+        EN_PT("English (Pirate)", "en_pt", "英语（海盗）"),
+        DE_DE("German", "de_de", "德语"),
+        JA_JP("Japanese", "ja_jp", "日语"),
+        ZH_CN("Chinese (Simplified)", "zh_cn", "简体中文"),
+        ZH_TW("Chinese (Traditional)", "zh_tw", "繁体中文"),
+        RU_RU("Russian", "ru_ru", "俄语"),
+        UA_UA("Ukrainian", "ua_ua", "乌克兰语"),
+        PT_BR("Portuguese (Brazil)", "pt_br", "葡萄牙语（巴西）"),
+        TR_TR("Turkish", "tr_tr", "土耳其语"),
+        NL_NL("Dutch (Netherlands)", "nl_nl", "荷兰语（荷兰）"),
+        NL_BE("Dutch (Belgium)", "nl_be", "荷兰语（比利时）"),
     }
 
     val languageCodes = ClientLanguage.entries

@@ -5,6 +5,7 @@
     import DrawerHudComponent from "./DrawerHudComponent.svelte";
     import {fly} from "svelte/transition";
     import {escapeLayer} from "../../../../../integration/escape";
+    import {tHudComponentName} from "../component_localization";
 
     let metadata: Metadata;
 
@@ -21,8 +22,16 @@
     });
 
     async function refreshComponents() {
-        components = (await getComponentCatalog(metadata.id)).sort((a, b) => a.name.localeCompare(b.name));
-        filteredComponents = components.filter(c => c.name.toLowerCase().includes(query.toLowerCase()));
+        components = (await getComponentCatalog(metadata.id)).sort((a, b) =>
+            tHudComponentName(a.name).localeCompare(tHudComponentName(b.name), "zh-CN")
+        );
+        filteredComponents = components.filter(matchesQuery);
+    }
+
+    function matchesQuery(component: HudComponentCatalogEntry) {
+        const q = query.toLowerCase();
+        return component.name.toLowerCase().includes(q)
+            || tHudComponentName(component.name).toLowerCase().includes(q);
     }
 
     function handleWindowClick(e: MouseEvent) {
@@ -34,7 +43,7 @@
     }
 
     function handleSearch() {
-        filteredComponents = components.filter(c => c.name.toLowerCase().includes(query.toLowerCase()));
+        filteredComponents = components.filter(matchesQuery);
     }
 
     async function toggleDrawer() {

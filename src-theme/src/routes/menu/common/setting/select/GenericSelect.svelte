@@ -39,7 +39,7 @@
         <span class="title">
             <slot name="title"/>
         </span>
-        <img src="img/menu/icon-select-arrow.svg" alt="expand">
+        <img src="img/menu/icon-select-arrow.svg" alt="展开">
     </div>
     {#if expanded}
         <div class="options" transition:fade|global={{ duration: 140 }}>

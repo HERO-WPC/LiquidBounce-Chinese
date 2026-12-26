@@ -66,7 +66,7 @@ fun variable(text: String): MutableComponent = text.asText().withStyle(ChatForma
 fun clickablePath(file: File): MutableComponent =
     variable(file.absolutePath)
         .onClick(ClickEvent.OpenFile(file))
-        .onHover(HoverEvent.ShowText("Open".asPlainText()))
+        .onHover(HoverEvent.ShowText("打开".asPlainText()))
 
 @AddonApi
 fun highlight(text: MutableComponent): MutableComponent = text

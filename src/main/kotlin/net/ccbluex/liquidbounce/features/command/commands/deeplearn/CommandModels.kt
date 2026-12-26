@@ -178,7 +178,7 @@ object CommandModels : CommandRegistrar {
 
     private fun CmdI18n.browseModel(): Int {
         Blaze3D.openPath(modelsFolder.toPath())
-        chat(regular("Location: "), clickablePath(modelsFolder))
+        chat(regular("位置："), clickablePath(modelsFolder))
         return 1
     }
 

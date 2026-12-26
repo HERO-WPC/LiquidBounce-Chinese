@@ -22,15 +22,15 @@
     function sentence({remoteAddress, serverAddress, proxy}: ConnectionDetails): Part[] {
         if (proxy) {
             return [
-                {text: "Through proxy "},
+                {text: "通过代理 "},
                 {text: remoteAddress, value: true},
-                {text: " to "},
+                {text: " 连接到 "},
                 {text: serverAddress, value: true}
             ];
         }
 
         return [
-            {text: "Direct to "},
+            {text: "直连 "},
             {text: serverAddress, value: true},
             {text: ` (${remoteAddress})`}
         ];

@@ -67,7 +67,7 @@ object CommandDebug : CommandRegistrar {
     override fun register(dispatcher: CommandDispatcher<ClientCommandSource>) {
         dispatcher.register("debug") {
             execSuspend {
-                chat("Collecting debug information...".asPlainText(ChatFormatting.GRAY))
+                chat("正在收集调试信息...".asPlainText(ChatFormatting.GRAY))
 
                 val buffer = Buffer()
 
@@ -88,13 +88,13 @@ object CommandDebug : CommandRegistrar {
                 buffer.clear()
 
                 chat(
-                    "Debug information has been uploaded to: ".asPlainText(ChatFormatting.GREEN),
+                    "调试信息已上传至：".asPlainText(ChatFormatting.GREEN),
                     paste.asPlainText(Style.EMPTY + ChatFormatting.YELLOW + ClickEvent.OpenUrl(URI(paste))),
                 )
 
                 if (logPaste != null) {
                     chat(
-                        "Latest log has been uploaded to: ".asPlainText(ChatFormatting.GREEN),
+                        "最新日志已上传至：".asPlainText(ChatFormatting.GREEN),
                         logPaste.asPlainText(Style.EMPTY + ChatFormatting.YELLOW + ClickEvent.OpenUrl(URI(logPaste))),
                     )
                 }

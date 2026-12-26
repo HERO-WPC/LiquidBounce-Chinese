@@ -76,7 +76,7 @@ object MarketplaceSubscribeCommand {
         e.unavailable.text()
     } else {
         logger.error("Failed to subscribe to marketplace item", e)
-        t("error.installFailed", variable(address), e.message ?: "Unknown error")
+        t("error.installFailed", variable(address), e.message ?: "未知错误")
     }
 
 }

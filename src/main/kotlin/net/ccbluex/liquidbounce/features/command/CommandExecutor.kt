@@ -84,7 +84,7 @@ object CommandExecutor : EventListener {
                 chat(e.text.copy().withStyle(ChatFormatting.RED), metadata = data)
 
                 if (e.usageInfo.isNotEmpty()) {
-                    chat(highlight("Usage: ").bold(true), metadata = data)
+                    chat(highlight("用法：").bold(true), metadata = data)
 
                     // Zip the usage info together, e.g.
                     // ⬥ .friend add <name> [<alias>]
@@ -108,8 +108,8 @@ object CommandExecutor : EventListener {
                     markAsError(
                         translation(
                             "liquidbounce.commandManager.exceptionOccurred",
-                            e.javaClass.simpleName ?: "Class name missing".asPlainText(ChatFormatting.ITALIC),
-                            e.message ?: "No message".asPlainText(ChatFormatting.ITALIC),
+                            e.javaClass.simpleName ?: "缺少类名".asPlainText(ChatFormatting.ITALIC),
+                            e.message ?: "无错误信息".asPlainText(ChatFormatting.ITALIC),
                         )
                     ).onHover(HoverEvent.ShowText(hoverText)),
                     metadata = MessageMetadata(id = "CommandManager#error")

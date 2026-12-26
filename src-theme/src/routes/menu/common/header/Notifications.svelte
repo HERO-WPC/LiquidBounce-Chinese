@@ -74,7 +74,7 @@
              on:introend={scheduleDismiss}
              on:outroend={showPending}>
             <div class="icon" class:error={current.error}>
-                <img src="img/hud/notification/icon-info.svg" alt="info">
+                <img src="img/hud/notification/icon-info.svg" alt="信息">
             </div>
             <div class="title">{current.title}</div>
             <div class="message">{current.message}</div>

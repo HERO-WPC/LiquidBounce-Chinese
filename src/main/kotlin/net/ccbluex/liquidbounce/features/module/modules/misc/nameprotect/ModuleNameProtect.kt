@@ -45,7 +45,7 @@ import net.minecraft.util.StringDecomposer
 
 object ModuleNameProtect : ClientModule("NameProtect", ModuleCategories.MISC) {
 
-    private val replacement by text("Replacement", "You")
+    private val replacement by text("Replacement", "你")
 
     private val colorMode = choices<GenericColorMode<Unit>>(
         "ColorMode",

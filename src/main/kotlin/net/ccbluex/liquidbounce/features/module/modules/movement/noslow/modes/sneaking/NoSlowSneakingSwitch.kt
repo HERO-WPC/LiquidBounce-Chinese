@@ -37,9 +37,9 @@ internal class NoSlowSneakingSwitch(override val parent: ModeValueGroup<*>) : Mo
 
     override fun enable() {
         if (!usesViaFabricPlus || isNewerThanOrEquals1_21_6) {
-            notification(
-                "Protocol Error",
-                "This mode can only be used on server with version earlier than 1.21.6.",
+                notification(
+                    "协议错误",
+                "此模式只能用于版本低于 1.21.6 的服务器。",
                 NotificationEvent.Severity.ERROR,
             )
         }

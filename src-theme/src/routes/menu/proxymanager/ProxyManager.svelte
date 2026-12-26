@@ -30,6 +30,14 @@
     import {listen} from "../../../integration/ws";
     import type {ProxyCheckResultEvent} from "../../../integration/events.js";
 
+    const regionNames = (() => {
+        try {
+            return new Intl.DisplayNames(["zh-CN"], {type: "region"});
+        } catch {
+            return null;
+        }
+    })();
+
     $: {
         let filteredProxies = proxies;
 
@@ -75,9 +83,19 @@
 
     function convertCountryCode(code: string | undefined): string {
         if (code === undefined) {
-            return "Unknown";
+            return "未知";
         }
-        return lookup.byIso(code)?.country ?? "Unknown";
+
+        try {
+            const localizedName = regionNames?.of(code.toUpperCase());
+            if (localizedName) {
+                return localizedName;
+            }
+        } catch {
+            // fall back to the library's English name
+        }
+
+        return lookup.byIso(code)?.country ?? "未知";
     }
 
     async function refreshProxies() {
@@ -109,8 +127,8 @@
     async function connectToProxy(id: number) {
         await connectToProxyRest(id);
         notification.set({
-            title: "ProxyManager",
-            message: "Connected to proxy",
+            title: "代理管理",
+            message: "已连接到代理",
             error: false
         });
         await updateIsConnectedToProxy();
@@ -131,20 +149,20 @@
     listen("proxyCheckResult", async (e: ProxyCheckResultEvent) => {
         if (e.error && e.proxy) {
             notification.set({
-                title: "ProxyManager",
-                message: "The proxy is not working: " + e.error,
+                title: "代理管理",
+                message: "代理不可用：" + e.error,
                 error: true
             });
         } else if (e.error) {
             notification.set({
-                title: "ProxyManager",
+                title: "代理管理",
                 message: e.error,
                 error: true
             });
         } else if (e.proxy) {
             notification.set({
-                title: "ProxyManager",
-                message: "Proxy is working",
+                title: "代理管理",
+                message: "代理工作正常",
                 error: false
             });
 
@@ -156,8 +174,8 @@
         await disconnectFromProxyRest();
         await updateIsConnectedToProxy();
         notification.set({
-            title: "ProxyManager",
-            message: "Disconnected from proxy",
+            title: "代理管理",
+            message: "已断开代理连接",
             error: false
         });
     }
@@ -169,8 +187,8 @@
 
     function fromClipboard() {
         notification.set({
-            title: "ProxyManager",
-            message: "Checking proxy from clipboard...",
+            title: "代理管理",
+            message: "正在从剪贴板检测代理...",
             error: false
         });
         addProxyFromClipboard();
@@ -194,9 +212,9 @@
 
 <OptionBar>
     <Search on:search={handleSearch}/>
-    <SwitchSetting title="Favorites Only" bind:value={favoritesOnly}/>
-    <MultiSelect title="Country" options={allCountries} bind:values={countries}/>
-    <MultiSelect title="Type" options={["SOCKS5", "HTTP"]} bind:values={proxyTypes}/>
+    <SwitchSetting title="仅收藏" bind:value={favoritesOnly}/>
+    <MultiSelect title="国家" options={allCountries} bind:values={countries}/>
+    <MultiSelect title="类型" options={["SOCKS5", "HTTP"]} bind:values={proxyTypes}/>
 </OptionBar>
 
 <MenuList sortable={false} on:sort={handleProxySort}>
@@ -207,7 +225,7 @@
                 favorite={proxy.favorite}
                 on:dblclick={() => connectToProxy(proxy.id)}>
             <svelte:fragment slot="subtitle">
-                <span class="subtitle">{proxy.ipInfo?.org ?? "Unknown"}</span>
+                <span class="subtitle">{proxy.ipInfo?.org ?? "未知"}</span>
             </svelte:fragment>
 
             <svelte:fragment slot="tag">
@@ -216,15 +234,15 @@
             </svelte:fragment>
 
             <svelte:fragment slot="active-visible">
-                <MenuListItemButton title="Delete" icon="trash" on:click={() => removeProxy(proxy.id)}/>
-                <MenuListItemButton title="Check" icon="check" on:click={() => checkProxy(proxy.id)}/>
-                <MenuListItemButton title="Favorite" icon={proxy.favorite ? "favorite-filled" : "favorite" }
-                                    on:click={() => toggleFavorite(proxy.id, !proxy.favorite)}/>
-                <MenuListItemButton title="Edit" icon="pen-2" on:click={() => editProxy(proxy)}/>
+                <MenuListItemButton title="删除" icon="trash" on:click={() => removeProxy(proxy.id)}/>
+                <MenuListItemButton title="检测" icon="check" on:click={() => checkProxy(proxy.id)}/>
+                <MenuListItemButton title="收藏" icon={proxy.favorite ? "favorite-filled" : "favorite" }
+                                     on:click={() => toggleFavorite(proxy.id, !proxy.favorite)}/>
+                <MenuListItemButton title="编辑" icon="pen-2" on:click={() => editProxy(proxy)}/>
             </svelte:fragment>
 
             <svelte:fragment slot="always-visible">
-                <MenuListItemButton title="Connect" icon="play" on:click={() => connectToProxy(proxy.id)}/>
+                <MenuListItemButton title="连接" icon="play" on:click={() => connectToProxy(proxy.id)}/>
             </svelte:fragment>
         </MenuListItem>
     {/each}
@@ -232,15 +250,15 @@
 
 <BottomButtonWrapper>
     <ButtonContainer>
-        <IconTextButton icon="icon-plus-circle.svg" title="Add" on:click={() => addProxyModalVisible = true}/>
-        <IconTextButton icon="icon-clipboard.svg" title="Add Clipboard" on:click={() => fromClipboard() }/>
-        <IconTextButton icon="icon-random.svg" disabled={renderedProxies.length === 0} title="Random"
+        <IconTextButton icon="icon-plus-circle.svg" title="添加" on:click={() => addProxyModalVisible = true}/>
+        <IconTextButton icon="icon-clipboard.svg" title="从剪贴板添加" on:click={() => fromClipboard() }/>
+        <IconTextButton icon="icon-random.svg" disabled={renderedProxies.length === 0} title="随机"
                         on:click={connectToRandomProxy}/>
-        <IconTextButton icon="icon-disconnect.svg" disabled={!isConnectedToProxy} title="Disconnect"
+        <IconTextButton icon="icon-disconnect.svg" disabled={!isConnectedToProxy} title="断开连接"
                         on:click={disconnectFromProxy}/>
     </ButtonContainer>
 
     <ButtonContainer>
-        <IconTextButton icon="icon-back.svg" title="Back" on:click={() => deleteScreen()}/>
+        <IconTextButton icon="icon-back.svg" title="返回" on:click={() => deleteScreen()}/>
     </ButtonContainer>
 </BottomButtonWrapper>

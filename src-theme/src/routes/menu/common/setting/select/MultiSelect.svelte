@@ -2,6 +2,7 @@
     import {slide} from "svelte/transition";
     import {createEventDispatcher} from "svelte";
     import GenericSelect from "./GenericSelect.svelte";
+    import {tChoice} from "../../../../clickgui/setting_localization";
 
     export let options: string[];
     export let values: string[];
@@ -32,7 +33,7 @@
         {#each options as o}
             <div on:click={() => handleOptionClick(o)} class="option" class:active={values.includes(o)}
                  transition:slide|global={{ duration: 140 }}>
-                <span>{o}</span>
+                <span>{tChoice(o)}</span>
             </div>
         {/each}
     </svelte:fragment>

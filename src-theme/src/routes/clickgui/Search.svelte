@@ -280,7 +280,7 @@
         color: var(--clickgui-text-color);
 
         &::after {
-          content: "Right-click to locate";
+          content: "右键定位";
           color: var(--clickgui-search-hint-color);
           font-size: 12px;
         }

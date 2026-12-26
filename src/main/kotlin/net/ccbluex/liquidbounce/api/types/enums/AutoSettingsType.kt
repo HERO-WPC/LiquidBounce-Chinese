@@ -22,8 +22,8 @@ import com.google.gson.annotations.SerializedName
 
 enum class AutoSettingsType(val displayName: String) {
     @SerializedName("Rage")
-    RAGE("Rage"),
+    RAGE("暴力"),
 
     @SerializedName("Legit")
-    LEGIT("Legit")
+    LEGIT("合法")
 }

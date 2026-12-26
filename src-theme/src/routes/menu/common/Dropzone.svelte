@@ -5,7 +5,7 @@
     export let label: string;
     export let selectedName = "";
     export let loading = false;
-    export let loadingLabel = "Loading...";
+    export let loadingLabel = "加载中...";
     export let error = "";
 
     let dragging = false;
@@ -55,7 +55,7 @@
         {selectedName || label}
     </span>
     <span class="subtitle">
-        {loading ? loadingLabel : error || "or click to browse"}
+        {loading ? loadingLabel : error || "或点击浏览"}
     </span>
 </button>
 

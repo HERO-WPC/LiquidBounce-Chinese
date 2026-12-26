@@ -99,7 +99,7 @@ object ModuleAntiVoid : ClientModule("AntiVoid", ModuleCategories.PLAYER) {
         if (world.noBlockCollision(player, boundingBox)) {
             if (mode.activeMode.rescue()) {
                 notification(
-                    "AntiVoid", "Action taken to prevent void fall",
+                    "AntiVoid", "已采取措施防止掉入虚空",
                     NotificationEvent.Severity.INFO
                 )
                 ModuleAntiVoid.rescuePosition = null

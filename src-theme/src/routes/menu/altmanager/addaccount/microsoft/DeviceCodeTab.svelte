@@ -17,6 +17,6 @@
 </script>
 
 <Tab>
-    <ButtonSetting title="Link Account" on:click={addAccount} {loading}/>
-    <ButtonSetting title="Copy URL" on:click={copyUrl} secondary={true} />
+    <ButtonSetting title="关联账户" on:click={addAccount} {loading}/>
+    <ButtonSetting title="复制链接" on:click={copyUrl} secondary={true} />
 </Tab>

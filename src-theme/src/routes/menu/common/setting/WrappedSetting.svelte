@@ -63,7 +63,7 @@
             不支持的配置值类型 {value.valueType}
         {/if}
         {#if value.value.length > 0}
-            <img src="img/menu/icon-select-arrow.svg" alt="expand">
+            <img src="img/menu/icon-select-arrow.svg" alt="展开">
         {/if}
     </div>
 

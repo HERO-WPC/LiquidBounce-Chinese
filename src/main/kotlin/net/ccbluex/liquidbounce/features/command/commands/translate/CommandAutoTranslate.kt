@@ -42,7 +42,7 @@ object CommandAutoTranslate : CommandRegistrar {
                     chat(
                         t("language.code",
                             languageCode,
-                            languageCodes[languageCode]?.displayName ?: "Unknown"
+                            languageCodes[languageCode]?.displayName ?: "未知"
                         ),
                         metadata = MessageMetadata(id = "Clanguage#info")
                     )

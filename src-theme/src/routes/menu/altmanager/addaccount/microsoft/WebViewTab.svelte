@@ -12,5 +12,5 @@
 </script>
 
 <Tab>
-    <ButtonSetting title="Sign in with web view" on:click={addAccount} {loading}/>
+    <ButtonSetting title="使用内置浏览器登录" on:click={addAccount} {loading}/>
 </Tab>

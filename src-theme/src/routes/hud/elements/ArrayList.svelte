@@ -6,27 +6,37 @@
     import {getTextWidth} from "../../../integration/text_measurement";
     import {flip} from "svelte/animate";
     import {fly} from "svelte/transition";
-    import {convertToSpacedString, spaceSeperatedNames} from "../../../theme/theme_config";
+    import {spaceSeperatedNames} from "../../../theme/theme_config";
     import type {HudArrayListSettings} from "../components";
+    import {tModule} from "../../clickgui/localization";
+    import {tChoice} from "../../clickgui/setting_localization";
 
     export let settings: { [name: string]: any };
 
     let cSettings = settings as HudArrayListSettings;
 
-    let enabledModules: Module[] = [];
+    type DisplayModule = Module & {
+        displayName: string;
+        displayTag: string | null;
+    };
+
+    let enabledModules: DisplayModule[] = [];
 
     async function updateEnabledModules() {
         const modules = await getModules();
         const visibleModules = modules.filter(m => m.enabled && !m.hidden);
 
         const modulesWithWidths = visibleModules.map(module => {
-            const formattedName = $spaceSeperatedNames ? convertToSpacedString(module.name) : module.name;
-            const fullName = module.tag == null || !cSettings.showTags
-                ? formattedName
-                : formattedName + " " + module.tag;
+            const displayName = tModule(module.name, $spaceSeperatedNames);
+            const displayTag = module.tag == null || !cSettings.showTags
+                ? null
+                : tChoice(module.tag, $spaceSeperatedNames);
+            const fullName = displayTag == null ? displayName : displayName + " " + displayTag;
 
             return {
                 ...module,
+                displayName,
+                displayTag,
                 width: getTextWidth(fullName, "500 14px Inter")
             };
         });
@@ -60,16 +70,16 @@
 </script>
 
 <div class="arraylist">
-    {#each enabledModules as {name, tag} (name)}
+    {#each enabledModules as {name, displayName, displayTag} (name)}
         <div
                 class="module"
                 style={cSettings.itemAlignment === "Left" ? "margin-right: auto;" : "margin-left: auto;"}
                 animate:flip={{ duration: 200 }}
                 transition:fly={{ x: 50, duration: 160 }}
         >
-            {$spaceSeperatedNames ? convertToSpacedString(name) : name}
-            {#if tag && cSettings.showTags}
-                <span class="tag"> {tag}</span>
+            {displayName}
+            {#if displayTag}
+                <span class="tag"> {displayTag}</span>
             {/if}
         </div>
     {/each}

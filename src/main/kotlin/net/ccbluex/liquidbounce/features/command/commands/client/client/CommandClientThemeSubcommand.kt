@@ -68,9 +68,9 @@ object CommandClientThemeSubcommand {
                         .append(regular(" "))
                         .append(variable(theme.metadata.version))
                         .append(regular(")"))
-                        .append(regular(" by "))
+                        .append(regular(" 作者："))
                         .append(theme.metadata.authors.joinToText(DEFAULT_SEPARATOR) { variable(it).copyable() })
-                        .append(regular(" from "))
+                        .append(regular(" 来源："))
                         .append(variable(theme.origin.tag))
                     ).onClick(
                         ClickEvent.SuggestCommand(
@@ -78,7 +78,7 @@ object CommandClientThemeSubcommand {
                         )
                     ).onHover(
                         HoverEvent.ShowText(
-                            variable("Click to set theme \"${theme.metadata.name}\".")
+                            variable("点击设置主题“${theme.metadata.name}”。")
                         )
                     )
                 }
@@ -97,7 +97,7 @@ object CommandClientThemeSubcommand {
             literal("browse") {
                 exec {
                     Blaze3D.openPath(ThemeManager.themesFolder.toPath())
-                    chat(regular("Location: "), clickablePath(ThemeManager.themesFolder))
+                    chat(regular("位置："), clickablePath(ThemeManager.themesFolder))
                     1
                 }
             }
@@ -149,9 +149,9 @@ object CommandClientThemeSubcommand {
             ThemeManager.theme = theme
             ConfigSystem.store(ThemeManager)
         }.onFailure {
-            chat(markAsError("Failed to switch theme: ${it.message}"))
+            chat(markAsError("切换主题失败：${it.message}"))
         }.onSuccess {
-            chat(regular("Switched theme to "), variable(theme.metadata.name).copyable(), regular("."))
+            chat(regular("已切换主题为 "), variable(theme.metadata.name).copyable(), regular("."))
         }
     }
 
@@ -159,14 +159,14 @@ object CommandClientThemeSubcommand {
         val prevCount = ThemeManager.themes.size
 
         ThemeManager.load()
-        chat(regular("Reloaded themes. "))
+        chat(regular("已重新加载主题。"))
         val diff = ThemeManager.themes.size - prevCount
         if (diff > 0) {
-            chat(regular("Added "), variable(diff.toString()), regular(" new theme(s)."))
+            chat(regular("新增 "), variable(diff.toString()), regular(" 个主题。"))
         } else if (diff < 0) {
-            chat(regular("Removed "), variable((-diff).toString()), regular(" theme(s)."))
+            chat(regular("移除 "), variable((-diff).toString()), regular(" 个主题。"))
         } else {
-            chat(regular("No new themes added."))
+            chat(regular("未新增主题。"))
         }
     }
 }

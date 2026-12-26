@@ -13,7 +13,7 @@
         </div>
     {/if}
 
-    <img class="avatar" on:load={() => previewImageLoaded = true} src={url} alt="avatar">
+    <img class="avatar" on:load={() => previewImageLoaded = true} src={url} alt="头像">
 </div>
 
 <style lang="scss">

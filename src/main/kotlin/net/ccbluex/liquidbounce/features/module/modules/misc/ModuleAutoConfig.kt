@@ -70,7 +70,7 @@ object ModuleAutoConfig : ClientModule(
 
         if (currentServerEntry == null) {
             notification(
-                "AutoConfig", "You are not connected to a server.",
+                "AutoConfig", "尚未连接到服务器。",
                 NotificationEvent.Severity.ERROR
             )
             return
@@ -88,7 +88,7 @@ object ModuleAutoConfig : ClientModule(
         // A local config the user loaded stays until they load another one or turn AutoConfig on again
         if (ConfigTracker.localName.isNotEmpty()) {
             notification(
-                "Auto Config", "Keeping local config ${ConfigTracker.localName}.",
+                "自动配置", "保留本地配置 ${ConfigTracker.localName}。",
                 NotificationEvent.Severity.INFO
             )
             return@handler
@@ -120,7 +120,7 @@ object ModuleAutoConfig : ClientModule(
     ) {
         if (blacklistedServer.any { address.endsWith(it, true) }) {
             notification(
-                "Auto Config", "This server is blacklisted.",
+                "自动配置", "此服务器已被列入黑名单。",
                 NotificationEvent.Severity.INFO
             )
             return
@@ -133,7 +133,7 @@ object ModuleAutoConfig : ClientModule(
 
         if (autoConfig == null || revisionId == null) {
             notification(
-                "Auto Config", "There is no ${if (onlyFeatured) "featured " else ""}config for $address.",
+                "自动配置", "该服务器没有${if (onlyFeatured) "精选" else ""}配置：$address。",
                 NotificationEvent.Severity.ERROR
             )
             return
@@ -153,24 +153,24 @@ object ModuleAutoConfig : ClientModule(
             logger.error("Failed to load config ${autoConfig.name} for $address.", error)
             connectScreen?.updateStatus(markAsError(message("failed", address)))
             notification(
-                "Auto Config", "Failed to load config ${autoConfig.name}.",
+                "自动配置", "加载配置 ${autoConfig.name} 失败。",
                 NotificationEvent.Severity.ERROR
             )
         }.onSuccess { result ->
             connectScreen?.updateStatus(regular(message("loaded", address)))
             notification(
-                "Auto Config", "Successfully loaded config ${autoConfig.name}.",
+                "自动配置", "已成功加载配置 ${autoConfig.name}。",
                 NotificationEvent.Severity.SUCCESS
             )
             if (result.restartRequired) {
                 notification(
-                    "Auto Config",
-                    "Restart the game to finish installing ${result.installed.joinToString { it.name }}.",
+                    "自动配置",
+                    "请重启游戏以完成安装：${result.installed.joinToString { it.name }}。",
                     NotificationEvent.Severity.INFO
                 )
             }
             for (unavailable in result.unavailable) {
-                notification("Auto Config", unavailable.describe(), NotificationEvent.Severity.ERROR)
+                notification("自动配置", unavailable.describe(), NotificationEvent.Severity.ERROR)
             }
         }
     }

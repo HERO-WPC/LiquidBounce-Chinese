@@ -1,7 +1,8 @@
 <script lang="ts">
     import {afterUpdate} from "svelte";
     import {setModuleEnabled} from "../../../../integration/rest";
-    import {convertToSpacedString, spaceSeperatedNames} from "../../../../theme/theme_config";
+    import {spaceSeperatedNames} from "../../../../theme/theme_config";
+    import {tModule} from "../../../clickgui/localization";
 
     export let name: string;
     export let enabled: boolean;
@@ -28,7 +29,7 @@
 <svelte:window on:keydown={handleKeyDown} />
 
 <div class="module" class:enabled class:selected bind:this={moduleElement}>
-    <div class="name">{$spaceSeperatedNames ? convertToSpacedString(name) : name}</div>
+    <div class="name">{tModule(name, $spaceSeperatedNames)}</div>
 </div>
 
 <style lang="scss">

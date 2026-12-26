@@ -101,7 +101,7 @@ enum class SwitchMethod(override val tag: String, val shouldSync: Boolean) : Tag
                 onFailure = {
                     chat(
                         markAsError(
-                            "Failed to pick an item from your inventory using ViaFabricPlus, report to developers!"
+                            "使用 ViaFabricPlus 从背包选择物品失败，请向开发者反馈！"
                         )
                     )
                     exchanged = null

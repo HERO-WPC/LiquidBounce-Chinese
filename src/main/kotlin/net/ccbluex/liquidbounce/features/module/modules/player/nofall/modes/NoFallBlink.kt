@@ -108,7 +108,7 @@ internal object NoFallBlink : NoFallMode("Blink") {
             simulatedPlayer.tick()
 
             if (simulatedPlayer.fallDistance > triggerFallDistance) {
-                notification("NoFall", "Detected possible fall damage, blinking...",
+                notification("NoFall", "检测到可能的摔落伤害，正在闪烁...",
                     NotificationEvent.Severity.INFO)
                 blinkFall = true
 

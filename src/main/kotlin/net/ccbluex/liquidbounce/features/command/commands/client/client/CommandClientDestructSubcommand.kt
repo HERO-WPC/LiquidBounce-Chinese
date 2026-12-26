@@ -43,31 +43,31 @@ object CommandClientDestructSubcommand {
     private fun destruct(confirm: Boolean, wipe: Boolean): Int {
         if (!confirm) {
             chat(
-                regular("Do you really want to destruct the client? " +
-                    "If so, type the command again with 'yes' at the end.")
+                regular("确定要销毁客户端吗？" +
+                    "如果是，请再次执行命令并在末尾加上 'yes'。")
             )
-            chat(markAsError("If you also want to wipe the client, add an additional 'yes' at the end."))
-            chat(regular("For full destruct: .client destruct yes yes"))
-            chat(regular("For temporary destruct: .client destruct yes"))
+            chat(markAsError("如果你还想清空客户端，请在末尾再加一个 'yes'。"))
+            chat(regular("完整销毁：.client destruct yes yes"))
+            chat(regular("临时销毁：.client destruct yes"))
             return 1
         }
 
-        chat(regular("LiquidBounce is being destructed from your client..."))
+        chat(regular("正在从你的客户端中销毁 LiquidBounce..."))
         if (!wipe) {
             chat(
-                regular("WARNING: You have not wiped the client (missing wipe parameter) - therefore " +
-                    "some files may still be present!")
+                regular("警告：你尚未清空客户端（缺少 wipe 参数），因此 " +
+                    "部分文件可能仍然存在！")
             )
         }
 
         destructClient()
         chat(
-            regular("LiquidBounce has been destructed from your client. " +
-                "You can clear your chat using F3+D. If wipe was enabled, the chat will be cleared automatically.")
+            regular("LiquidBounce 已从你的客户端中销毁。" +
+                "你可以使用 F3+D 清空聊天栏。若启用了 wipe，聊天栏会自动清空。")
         )
 
         if (wipe) {
-            chat(regular("Wiping client..."))
+            chat(regular("正在清空客户端..."))
             // Runs on a separate thread to prevent blocking the main thread and
             // repeating the process when required
             wipeClient()

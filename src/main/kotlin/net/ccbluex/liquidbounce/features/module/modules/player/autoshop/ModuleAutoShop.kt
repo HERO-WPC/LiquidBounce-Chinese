@@ -456,8 +456,8 @@ object ModuleAutoShop : ClientModule("AutoShop", ModuleCategories.PLAYER) {
 
     private fun reset() {
         if (ModuleDebug.running && startMilliseconds != 0L && canAutoClose) {
-            chat("[AutoShop] Time elapsed: ${System.currentTimeMillis() - startMilliseconds} ms")
-            chat("[AutoShop] Clicked on the following slots: $recordedClicks")
+            chat("[AutoShop] 耗时：${System.currentTimeMillis() - startMilliseconds} 毫秒")
+            chat("[AutoShop] 点击了以下槽位：$recordedClicks")
             recordedClicks.clear()
             startMilliseconds = 0L
         }

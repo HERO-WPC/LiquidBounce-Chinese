@@ -45,9 +45,9 @@
                     enabled: !complete,
                 })}>
             {#if ticked.length > 0}
-                <img src="img/clickgui/icon-tick-checked.svg" alt="enabled">
+                <img src="img/clickgui/icon-tick-checked.svg" alt="已启用">
             {:else}
-                <img src="img/clickgui/icon-tick.svg" alt="disabled">
+                <img src="img/clickgui/icon-tick.svg" alt="已禁用">
             {/if}
         </button>
     </ListItem>

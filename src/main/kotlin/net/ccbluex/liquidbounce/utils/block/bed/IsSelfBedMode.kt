@@ -147,7 +147,7 @@ sealed class IsSelfBedMode(name: String, final override val parent: ModeValueGro
                         .minByOrNull { it.first.distToCenterSqr(center) } ?: run {
                         notification(
                             title = "SelfBed-$name",
-                            message = "Cannot find any bed around you! Please get close to your bed.",
+                            message = "附近找不到你的床！请靠近你的床。",
                             NotificationEvent.Severity.ERROR,
                         )
                         return@handler
@@ -157,7 +157,7 @@ sealed class IsSelfBedMode(name: String, final override val parent: ModeValueGro
                     val (x, y, z) = bedPos
                     notification(
                         title = "SelfBed-$name",
-                        message = "Tracked bed position ($x, $y, $z).",
+                        message = "已记录床的位置（$x, $y, $z）。",
                         NotificationEvent.Severity.SUCCESS,
                     )
                 }
@@ -166,7 +166,7 @@ sealed class IsSelfBedMode(name: String, final override val parent: ModeValueGro
                     val (x, y, z) = trackedPos
                     notification(
                         title = "SelfBed-$name",
-                        message = "Bed position ($x, $y, $z) has been untracked.",
+                        message = "已取消记录床的位置（$x, $y, $z）。",
                         NotificationEvent.Severity.INFO,
                     )
                     trackedPos.set(BlockPos.ZERO)
@@ -179,7 +179,7 @@ sealed class IsSelfBedMode(name: String, final override val parent: ModeValueGro
             val (x, y, z) = trackedPos
             notification(
                 title = "SelfBed-$name",
-                message = "Bed position ($x, $y, $z) has been untracked due to world change.",
+                message = "因世界切换，已取消记录床的位置（$x, $y, $z）。",
                 NotificationEvent.Severity.INFO,
             )
             trackedPos.set(BlockPos.ZERO)

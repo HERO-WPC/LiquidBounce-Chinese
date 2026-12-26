@@ -14,7 +14,7 @@
     listen("accountManagerLogin", () => auto.reconnect());
 
     const reconnectTitle = $derived(
-        auto.reconnecting ? "Reconnecting..." : auto.enabled ? `Reconnecting in ${auto.secondsLeft}s` : "Reconnect"
+        auto.reconnecting ? "正在重新连接..." : auto.enabled ? `${auto.secondsLeft} 秒后重新连接` : "重新连接"
     );
 </script>
 
@@ -25,7 +25,7 @@
 
 <div class="reconnect">
     <ButtonSetting title={reconnectTitle} disabled={$isLoggingIn} on:click={() => auto.reconnect()}/>
-    <SwitchSetting title="Auto reconnect" value={auto.enabled} on:change={() => auto.toggle()}/>
+    <SwitchSetting title="自动重连" value={auto.enabled} on:change={() => auto.toggle()}/>
 </div>
 
 <style lang="scss">

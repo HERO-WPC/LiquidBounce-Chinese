@@ -3,7 +3,7 @@
 
 <!-- svelte-ignore a11y-no-static-element-interactions -->
 <div class="draggable-item" on:dragstart|preventDefault>
-    <img src="img/clickgui/icon-drag.svg" alt="drag" draggable="false">
+    <img src="img/clickgui/icon-drag.svg" alt="拖动" draggable="false">
 
     <slot />
 </div>

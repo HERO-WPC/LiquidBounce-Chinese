@@ -65,17 +65,17 @@
     }
 </script>
 
-<Modal title="Add Proxy" bind:visible={visible} on:close={cleanup}>
-    <IconTextInput title="Host:Port" icon="server" pattern=".+:[0-9]+" bind:value={hostPort}/>
-    <SingleSelect title="Proxy Type" options={["HTTP", "SOCKS5"]} bind:value={proxyType}/>
-    <SwitchSetting title="Requires Authentication" bind:value={requiresAuthentication}/>
+<Modal title="添加代理" bind:visible={visible} on:close={cleanup}>
+    <IconTextInput title="主机:端口" icon="server" pattern=".+:[0-9]+" bind:value={hostPort}/>
+    <SingleSelect title="代理类型" options={["HTTP", "SOCKS5"]} bind:value={proxyType}/>
+    <SwitchSetting title="需要认证" bind:value={requiresAuthentication}/>
     {#if requiresAuthentication}
-        <IconTextInput title="Username" icon="user" bind:value={username}/>
-        <IconTextInput title="Password" icon="lock" type="password" bind:value={password}/>
+        <IconTextInput title="用户名" icon="user" bind:value={username}/>
+        <IconTextInput title="密码" icon="lock" type="password" bind:value={password}/>
     {/if}
-    <SwitchSetting title="Forward Microsoft Authentication" bind:value={forwardAuthentication}/>
-    <SwitchSetting title="Proxy Resource Packs" bind:value={proxyResourcePacks}/>
-    <SwitchSetting title="Proxy DNS" bind:value={proxyDns}/>
-    <ButtonSetting title="Add Proxy" {disabled} on:click={addProxy} listenForEnter={true} {loading}/>
-    <ButtonSetting title="Get Proxy" on:click={() => openLink("PROXY_WEBSITE")} secondary={true}/>
+    <SwitchSetting title="转发 Microsoft 认证" bind:value={forwardAuthentication}/>
+    <SwitchSetting title="代理资源包" bind:value={proxyResourcePacks}/>
+    <SwitchSetting title="代理 DNS" bind:value={proxyDns}/>
+    <ButtonSetting title="添加代理" {disabled} on:click={addProxy} listenForEnter={true} {loading}/>
+    <ButtonSetting title="获取代理" on:click={() => openLink("PROXY_WEBSITE")} secondary={true}/>
 </Modal>

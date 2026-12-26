@@ -2,6 +2,7 @@
     import {slide} from "svelte/transition";
     import {createEventDispatcher} from "svelte";
     import GenericSelect from "./GenericSelect.svelte";
+    import {tChoice} from "../../../../clickgui/setting_localization";
 
     export let options: string[];
     export let value: string;
@@ -20,12 +21,12 @@
 <!-- svelte-ignore a11y-click-events-have-key-events -->
 <!-- svelte-ignore a11y-no-static-element-interactions -->
 <GenericSelect closeOnInternalClick={true}>
-    <span slot="title"><span class="title">{title}</span> {value}</span>
+    <span slot="title"><span class="title">{title}</span> {tChoice(value)}</span>
 
     <svelte:fragment slot="options">
         {#each options as o}
             <div on:click={() => handleOptionClick(o)} class="option" class:active={o === value}
-                 transition:slide|global={{ duration: 140 }}>{o}</div>
+                 transition:slide|global={{ duration: 140 }}>{tChoice(o)}</div>
         {/each}
     </svelte:fragment>
 </GenericSelect>

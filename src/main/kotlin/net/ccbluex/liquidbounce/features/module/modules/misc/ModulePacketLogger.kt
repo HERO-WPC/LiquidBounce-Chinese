@@ -150,12 +150,12 @@ object ModulePacketLogger : ClientModule("PacketLogger", ModuleCategories.MISC) 
 
                 val packetName = packetId.toName()
 
-                text.append(regular(" (ID: "))
+                text.append(regular("（ID："))
                 text.append(variable(packetName).copyable(copyContent = packetName))
-                text.append(regular(")"))
+                text.append(regular("）"))
 
                 if (clazz.isRecord) {
-                    text.append(" (Record)".asPlainText(ChatFormatting.DARK_GRAY))
+                    text.append("（记录）".asPlainText(ChatFormatting.DARK_GRAY))
                 }
 
                 if (canceled) {

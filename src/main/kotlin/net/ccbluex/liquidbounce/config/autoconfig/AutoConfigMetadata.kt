@@ -59,23 +59,23 @@ data class AutoConfigMetadata(
             )
         }
 
-        addEntry("Name", name)
-        addEntry("Author", author)
-        addEntry("Date", date)
-        addEntry("Time", time)
-        addEntry("Client Version", clientVersion)
-        addEntry("Client Commit", clientCommit)
-        addEntry("Protocol Name", protocolName)
-        addEntry("Protocol Version", protocolVersion?.toString())
-        addEntry("Type", type?.displayName)
-        addEntry("Status", status?.displayName)
-        addEntry("Chat", chat?.joinToString("\n    "))
+        addEntry("名称", name)
+        addEntry("作者", author)
+        addEntry("日期", date)
+        addEntry("时间", time)
+        addEntry("客户端版本", clientVersion)
+        addEntry("客户端提交", clientCommit)
+        addEntry("协议名称", protocolName)
+        addEntry("协议版本", protocolVersion?.toString())
+        addEntry("类型", type?.displayName)
+        addEntry("状态", status?.displayName)
+        addEntry("聊天", chat?.joinToString("\n    "))
     }
 
     fun asText(): Component = asTexts().joinToText(NEW_LINE)
 
     companion object {
-        private val colon = ":".asPlainText(ChatFormatting.DARK_GRAY)
+        private val colon = "：".asPlainText(ChatFormatting.DARK_GRAY)
 
         @JvmField
         val FORMATTER: DateTimeFormatter = DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM)
