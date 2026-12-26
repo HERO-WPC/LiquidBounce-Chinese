@@ -1,0 +1,57 @@
+<script lang="ts">
+    import {createEventDispatcher} from "svelte";
+    import type {ModuleSetting, TextSetting,} from "../../../integration/types";
+    import {spaceSeperatedNames} from "../../../theme/theme_config";
+    import {tSetting} from "../setting_localization";
+
+    export let setting: ModuleSetting;
+
+    const cSetting = setting as TextSetting;
+
+    const dispatch = createEventDispatcher();
+
+    function handleChange() {
+        setting = {...cSetting};
+        dispatch("change");
+    }
+</script>
+
+<div class="setting">
+    <div class="name">{tSetting(cSetting.name, $spaceSeperatedNames)}</div>
+    <input type="text" class="value" spellcheck="false"
+           placeholder={tSetting(cSetting.name, $spaceSeperatedNames)}
+           bind:value={cSetting.value}
+           on:input={handleChange}
+    >
+</div>
+
+<style lang="scss">
+
+  .setting {
+    padding: 7px 0px;
+  }
+
+  .name {
+    font-weight: 500;
+    color: var(--clickgui-text-color);
+    font-size: 12px;
+    margin-bottom: 5px;
+  }
+
+  .value {
+    width: 100%;
+    background-color: var(--clickgui-input-background-color);
+    font-family: monospace;
+    font-size: 12px;
+    color: var(--clickgui-text-color);
+    border: none;
+    border-bottom: solid 2px var(--clickgui-input-border-color);
+    padding: 5px;
+    border-radius: 3px;
+    transition: ease border-color .2s;
+
+    &::-webkit-scrollbar {
+      background-color: transparent;
+    }
+  }
+</style>
